@@ -155,9 +155,12 @@ html[lang="ar"] .kicker { letter-spacing: 0; font-size: .85rem; }
 
 /* Section heading block */
 .head { position: relative; max-width: 720px; margin-bottom: var(--s5); }
+.head__motif { position: absolute; inset-inline-end: 0; top: -24px; width: 112px; height: 112px; color: var(--turq); opacity: .12; pointer-events: none; }
+@media (min-width: 1100px) { .head__motif { width: 160px; height: 160px; inset-inline-end: -200px; } }
 .head__intro { margin-top: var(--s2); font-size: 1.08rem; color: var(--text-2); max-width: 60ch; }
 .head--light { color: var(--on-dark); }
 .head--light .head__intro { color: var(--on-dark-2); }
+.head--light .head__motif { color: var(--sun); opacity: .16; }
 
 .demo-badge {
   display: inline-flex; align-items: center; gap: 6px; width: fit-content; flex: none;
@@ -287,12 +290,6 @@ html[lang="ar"] .demo-badge { letter-spacing: 0; }
   .hero__media img { animation: kenburns 26s ease-in-out infinite alternate; }
 }
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12) translate(-1%, -1%); } }
-
-/* Hero video: added by script.js only on good connections; fades in once playing */
-.hero__video { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
-.hero__video video { width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%; opacity: 0; transition: opacity 1.2s ease; }
-.hero__video video.is-playing { opacity: 1; }
-.hero.has-video .hero__media img { animation-play-state: paused; }
 .hero__shade {
   position: absolute; inset: 0; z-index: -1;
   background:
@@ -430,12 +427,6 @@ html[lang="ar"] .countdown__label { letter-spacing: 0; font-size: .9rem; }
 .banner { position: relative; border-radius: var(--r3); overflow: hidden; box-shadow: var(--shadow-3); color: var(--on-dark); margin-bottom: var(--s4); min-height: 320px; display: flex; align-items: flex-end; }
 .photo--banner { position: absolute; inset: 0; }
 .banner--eat .photo--banner img { object-position: 50% 30%; }
-/* Slow Ken Burns on section header photos — runs only while on screen (script adds .is-inview) */
-@media (prefers-reduced-motion: no-preference) {
-  .banner .photo img, .teaser .photo img { animation: kenburns-soft 28s ease-in-out infinite alternate; animation-play-state: paused; transform-origin: 50% 40%; will-change: transform; }
-  .banner.is-inview .photo img, .teaser.is-inview .photo img { animation-play-state: running; }
-}
-@keyframes kenburns-soft { from { transform: scale(1.02); } to { transform: scale(1.1); } }
 .banner::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(6,43,68,.94) 0%, rgba(6,43,68,.6) 45%, rgba(6,43,68,0) 85%); }
 .banner__text { position: relative; z-index: 2; padding: var(--s4) var(--s3) var(--s3); }
 .banner__text .jina { margin-top: var(--s2); }
@@ -497,44 +488,6 @@ html[lang="ar"] .status { letter-spacing: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .tags li { font-size: .74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
 .card .btn { margin-top: auto; width: 100%; }
-/* English listing text inside an Arabic page keeps its own punctuation order */
-.card h3, .card__area, .card__price, .card__text, .card__note, .tags li { unicode-bidi: plaintext; }
-/* Swipeable card gallery: CSS scroll-snap, arrows on hover devices, dots */
-.gallery { position: relative; margin: calc(-1 * (var(--s3) + 8px)) calc(-1 * var(--s3)) 4px; aspect-ratio: 4 / 3; background: var(--surface-2); }
-.gallery__track {
-  display: flex; height: 100%; overflow-x: auto; overflow-y: hidden;
-  scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
-  scrollbar-width: none; -webkit-overflow-scrolling: touch;
-}
-.gallery__track::-webkit-scrollbar { display: none; }
-.gallery__track:focus-visible { outline: 3px solid var(--turq); outline-offset: -3px; border-radius: 0; }
-.gallery__slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; position: relative; overflow: hidden; }
-.gallery__slide img { width: 100%; height: 100%; object-fit: cover; }
-.gallery__slide::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(160deg, rgba(255,186,90,.26), rgba(228,50,43,.14)); mix-blend-mode: soft-light; }
-.gallery::after { content: ""; position: absolute; inset: auto 0 0 0; height: 56px; pointer-events: none; background: linear-gradient(0deg, rgba(6,43,68,.55), transparent); }
-.gallery__dots { position: absolute; z-index: 2; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
-.gallery__dots span { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,.55); transition: width .25s var(--ease), background-color .25s; }
-.gallery__dots span.is-on { width: 22px; background: var(--sun); }
-.gallery__btn {
-  position: absolute; z-index: 2; top: 50%; transform: translateY(-50%);
-  width: 40px; height: 40px; border: 0; border-radius: 50%;
-  display: none; place-items: center;
-  background: rgba(255,253,248,.92); color: var(--ocean); box-shadow: var(--shadow-2);
-  transition: opacity .2s, transform .15s var(--ease);
-}
-.gallery__btn svg { width: 20px; height: 20px; }
-.gallery__btn--prev { inset-inline-start: 10px; }
-.gallery__btn--prev svg { transform: scaleX(-1); }
-[dir="rtl"] .gallery__btn--prev svg { transform: none; }
-[dir="rtl"] .gallery__btn--next svg { transform: scaleX(-1); }
-.gallery__btn--next { inset-inline-end: 10px; }
-.gallery__btn:hover { transform: translateY(-50%) scale(1.08); }
-.gallery__btn:active { transform: translateY(-50%) scale(.94); }
-.gallery__btn[disabled] { opacity: 0; pointer-events: none; }
-@media (hover: hover) and (pointer: fine) { .gallery__btn { display: grid; } }
-@media (prefers-reduced-motion: reduce) { .gallery__track { scroll-behavior: auto; } }
-.card::before { z-index: 3; }
-
 .empty { grid-column: 1 / -1; padding: var(--s4); text-align: center; border: 2px dashed var(--line); border-radius: var(--r3); color: var(--text-2); }
 
 /* ---------- Swahili ---------- */

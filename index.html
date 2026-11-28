@@ -73,6 +73,10 @@
     <symbol id="i-cash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></g></symbol>
     <symbol id="i-sim" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2z"/><rect x="8" y="11" width="8" height="7" rx="1"/></g></symbol>
     <symbol id="i-ferry" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l2 4h14l2-4H3zM6 15V9h12v6M9 9V5h6v4"/><path d="M2 22c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></g></symbol>
+    <!-- Kanga central motif (mji): cashew -->
+    <symbol id="m-cashew" viewBox="0 0 100 100"><path d="M62 10c20 6 30 28 22 50-8 22-32 34-50 26C18 79 12 62 22 52c8-8 20-4 22 5 2 8-6 12-10 8 8 0 10-12 0-14-12-2-20 12-14 24 8 14 30 14 42 0 14-16 12-42-6-56z" fill="currentColor"/></symbol>
+    <!-- Kanga central motif: coconut palm -->
+    <symbol id="m-palm" viewBox="0 0 100 100"><g fill="currentColor"><path d="M48 96c2-22 4-40 10-58l4 1c-5 18-7 36-8 57z"/><path d="M60 38C48 20 26 18 10 28c18-4 34 0 48 14z"/><path d="M60 38C64 18 82 8 96 12 80 16 70 26 62 42z"/><path d="M60 38c18-6 32 4 36 18-10-10-22-14-36-14z"/><path d="M60 38C44 36 30 46 26 60c10-10 20-16 34-18z"/><circle cx="58" cy="44" r="4"/><circle cx="64" cy="46" r="4"/></g></symbol>
   </svg>
 
   <!-- 1. NAV -->
@@ -133,7 +137,6 @@
              width="1600" height="1172" alt="The Tanzanite Bridge curving across the ocean towards the Dar es Salaam skyline at sunset"
              data-i18n-alt="hero.photoAlt" fetchpriority="high" decoding="async">
       </picture>
-      <div class="hero__video" id="heroVideo" aria-hidden="true"></div>
       <div class="hero__shade" aria-hidden="true"></div>
 
       <div class="wrap hero__inner">
@@ -183,6 +186,7 @@
     <section class="section" id="matchday" aria-labelledby="matchTitle">
       <div class="wrap">
         <header class="head reveal">
+          <svg class="head__motif" aria-hidden="true"><use href="#m-cashew"/></svg>
           <p class="kicker" data-i18n="match.kicker">Matchday planner</p>
           <h2 id="matchTitle" data-i18n="match.title">Benjamin Mkapa Stadium</h2>
           <p class="head__intro" data-i18n="match.intro">Set your kick-off time. We count back from the whistle and build your day.</p>
@@ -316,6 +320,7 @@
       <div class="pindo" aria-hidden="true"></div>
       <div class="wrap section__pad">
         <header class="head head--light reveal">
+          <svg class="head__motif" aria-hidden="true"><use href="#m-palm"/></svg>
           <p class="kicker kicker--sun" data-i18n="sw.kicker">Jifunze · Learn</p>
           <h2 id="swTitle" data-i18n="sw.title">Swahili for match day</h2>
           <p class="head__intro" data-i18n="sw.intro">Tap a card for a tip. Press the speaker to hear it.</p>
@@ -353,6 +358,7 @@
     <section class="section section--tint" id="info" aria-labelledby="infoTitle">
       <div class="wrap">
         <header class="head reveal">
+          <svg class="head__motif" aria-hidden="true"><use href="#m-cashew"/></svg>
           <p class="kicker" data-i18n="info.kicker">Practical</p>
           <h2 id="infoTitle" data-i18n="info.title">Good to know</h2>
           <p class="jina"><span class="jina__sw" lang="sw" data-jina="info">Asiyeuliza hanalo ajifunzalo</span><span class="jina__tr" data-i18n="jina.info">Whoever doesn't ask, learns nothing.</span></p>
@@ -465,7 +471,7 @@
         <p class="footer__disclaimer" lang="en" dir="ltr">Unofficial fan guide. Not affiliated with CAF or the tournament organisers.</p>
         <p class="footer__translated" data-i18n="footer.disclaimer"></p>
         <p data-i18n="footer.demo">All businesses, venues, prices and times on this page are invented demo content.</p>
-        <p class="footer__credits" id="credits" lang="en" dir="ltr">Photos: Alex Levis (Pexels), Unsplash and Pexels contributors. Video: Peter Chilumba (Pexels).</p>
+        <p class="footer__credits" lang="en" dir="ltr">Photos: Alex Levis (Pexels), Unsplash and Pexels contributors.</p>
         <p class="footer__copy" dir="ltr">© 2026 KaribuFans</p>
       </div>
     </div>

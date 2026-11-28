@@ -55,7 +55,9 @@ def portrait_crops(name, im):
             print(f"{path.name:24} {w}x{h}  q{q}  {path.stat().st_size // 1024} KB")
 
 
-# Small 4:3 crops for the swipeable card galleries: images/gallery/<name>-360|720.webp|jpg
+# Small 4:3 crops for card galleries: images/gallery/<name>-360|720.webp|jpg
+# Off: the current design has no card galleries. Set to True if you bring them back.
+MAKE_GALLERY = False
 GALLERY_WIDTHS = [360, 720]
 GALLERY_MAX_BYTES = 90 * 1024
 
@@ -91,8 +93,9 @@ def main():
         name = src.stem.lower()
         im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
         portrait_crops(name, im)
-        gallery_crops(name, im)
-        if name not in SECTION_PHOTOS:   # gallery-only photos don't need the large sizes
+        if MAKE_GALLERY:
+            gallery_crops(name, im)
+        if name not in SECTION_PHOTOS:   # photos not used in a section don't need the large sizes
             continue
         for w in WIDTHS:
             if w > im.width:

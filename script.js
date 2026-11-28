@@ -36,7 +36,6 @@
   function openState(item) {
     const o = toMin(item.open), c = toMin(item.close);
     if (o === 0 && c >= 1440) return "always";
-    if (CONFIG.DEMO_MODE) return "open"; // demo: never show a venue as closed
     const d = darNow(), now = d.getUTCHours() * 60 + d.getUTCMinutes();
     return (c > o ? now >= o && now < c : now >= o || now < c) ? "open" : "closed";
   }
@@ -45,50 +44,10 @@
     : `<span class="status status--open">${esc(t(s === "always" ? "open.always" : "open.now"))}</span>`;
 
   /* ---------- renderers ---------- */
-  /* Swipeable gallery: 3 photos, rotated per card so neighbours start on different photos */
-  function galleryHTML(cat, idx, name) {
-    const set = GALLERY[cat] || [];
-    if (!set.length) return "";
-    const photos = set.map((_, i) => set[(i + idx) % set.length]);
-    const sizes = "(min-width: 1040px) 360px, (min-width: 680px) 46vw, 92vw";
-    // Only the first photo loads with the card; photos 2–3 load when someone touches, hovers or swipes the gallery.
-    const slides = photos.map((p, i) => {
-      const a = i ? "data-" : "";
-      return `<figure class="gallery__slide" aria-label="${i + 1} / ${photos.length}">
-        <picture>
-          <source type="image/webp" ${a}srcset="images/gallery/${p}-360.webp 360w, images/gallery/${p}-720.webp 720w" sizes="${sizes}">
-          <img ${a}src="images/gallery/${p}-360.jpg" ${a}srcset="images/gallery/${p}-360.jpg 360w, images/gallery/${p}-720.jpg 720w" sizes="${sizes}"
-               width="360" height="270" loading="lazy" decoding="async" alt="${esc(PHOTOS[p] || "")}">
-        </picture>
-      </figure>`;
-    }).join("");
-    return `<div class="gallery" lang="${lang}">
-      <div class="gallery__track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="${esc(t("gal.photos"))} ${esc(name)}">${slides}</div>
-      <button type="button" class="gallery__btn gallery__btn--prev" data-gal="-1" aria-label="${esc(t("gal.prev"))}" disabled><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      <button type="button" class="gallery__btn gallery__btn--next" data-gal="1" aria-label="${esc(t("gal.next"))}"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      <div class="gallery__dots" aria-hidden="true">${photos.map((_, i) => `<span${i ? "" : ' class="is-on"'}></span>`).join("")}</div>
-    </div>`;
-  }
-  function hydrateGallery(g) {
-    if (!g || g.dataset.ready) return;
-    g.dataset.ready = "1";
-    $$("[data-srcset]", g).forEach((el) => { el.srcset = el.dataset.srcset; el.removeAttribute("data-srcset"); });
-    $$("img[data-src]", g).forEach((el) => { el.src = el.dataset.src; el.removeAttribute("data-src"); });
-  }
-  function syncGallery(track) {
-    hydrateGallery(track.parentElement);
-    const g = track.parentElement, n = track.children.length;
-    const i = Math.min(n - 1, Math.round(Math.abs(track.scrollLeft) / Math.max(1, track.clientWidth)));
-    $$(".gallery__dots span", g).forEach((d, k) => d.classList.toggle("is-on", k === i));
-    $(".gallery__btn--prev", g).disabled = i === 0;
-    $(".gallery__btn--next", g).disabled = i === n - 1;
-  }
-
-  function cardHTML(item, btnKey, cat, idx) {
+  function cardHTML(item, btnKey) {
     const s = openState(item);
     const hours = s === "always" ? "" : `<span class="card__time"><svg aria-hidden="true"><use href="#i-clock"/></svg>${esc(item.open)}–${esc(item.close)}</span>`;
     return `<article class="card" lang="en">
-      ${galleryHTML(cat, idx, item.name)}
       <div class="card__top">${icon(item.icon)}<div><h3>${esc(item.name)}</h3><p class="card__area">${esc(item.area)}</p></div></div>
       <div class="card__meta" lang="${lang}">${statusHTML(s)}${hours}${item.note ? `<span class="card__note" lang="en">${esc(item.note)}</span>` : ""}</div>
       ${item.price ? `<p class="card__price">${esc(item.price)}</p>` : ""}
@@ -97,14 +56,14 @@
       <button type="button" class="btn btn--wa" data-whatsapp lang="${lang}"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>${esc(t(btnKey))}</span></button>
     </article>`;
   }
-  function listHTML(items, btnKey, openOnly, cat) {
+  function listHTML(items, btnKey, openOnly) {
     const shown = openOnly ? items.filter((i) => openState(i) !== "closed") : items;
-    return shown.length ? shown.map((i, k) => cardHTML(i, btnKey, cat, k)).join("") : `<p class="empty">${esc(t("empty.none"))}</p>`;
+    return shown.length ? shown.map((i) => cardHTML(i, btnKey)).join("") : `<p class="empty">${esc(t("empty.none"))}</p>`;
   }
-  const renderWatch = () => { $("#watchList").innerHTML = listHTML(LISTINGS.watch, "btn.whatsapp", filters.watch, "watch"); };
+  const renderWatch = () => { $("#watchList").innerHTML = listHTML(LISTINGS.watch, "btn.whatsapp", filters.watch); };
   function renderTab() {
     const panel = $("#panel");
-    panel.innerHTML = listHTML(LISTINGS[activeTab], activeTab === "drivers" ? "btn.whatsappChat" : "btn.whatsapp", filters.panel, activeTab);
+    panel.innerHTML = listHTML(LISTINGS[activeTab], activeTab === "drivers" ? "btn.whatsappChat" : "btn.whatsapp", filters.panel);
     panel.setAttribute("aria-labelledby", "tab-" + activeTab);
   }
   function renderTransport() {
@@ -213,7 +172,7 @@
     if (m === lastMin) return;
     $("#darClock").textContent = pad(d.getUTCHours()) + ":" + pad(m);
     tickCountdown();
-    if (lastMin !== -1 && !CONFIG.DEMO_MODE) { renderWatch(); renderTab(); } // refresh open/closed badges
+    if (lastMin !== -1) { renderWatch(); renderTab(); } // refresh open/closed badges
     lastMin = m;
   }
 
@@ -327,7 +286,8 @@
     const code = LANGS[mockIdx++ % LANGS.length], m = MOCK[code];
     const screen = $("#mockScreen");
     screen.dir = RTL.includes(code) ? "rtl" : "ltr";
-    screen.lang = code; // Arabic in the preview uses the phone's built-in font (no extra download)
+    screen.lang = code;
+    if (code === "ar") loadArabicFont();
     $$(".mock__langs span").forEach((s) => s.classList.toggle("is-on", s.dataset.m === code));
     [["#mockTag", m.tag], ["#mockMenu", m.menu], ["#mockOpen", m.open], ["#mockWa", m.wa]].forEach(([sel, txt]) => {
       const el = $(sel);
@@ -394,27 +354,7 @@
       updateConverter();
     });
 
-    // galleries: load photos 2–3 as soon as someone reaches for the gallery
-    ["touchstart", "pointerover", "focusin"].forEach((type) => document.addEventListener(type, (e) => {
-      const g = e.target.closest && e.target.closest(".gallery");
-      if (g) hydrateGallery(g);
-    }, { passive: true, capture: true }));
-    // arrows + dots (scroll events don't bubble, so listen in the capture phase)
-    let galRaf = 0;
-    document.addEventListener("scroll", (e) => {
-      const tr = e.target;
-      if (!tr.classList || !tr.classList.contains("gallery__track") || galRaf) return;
-      galRaf = requestAnimationFrame(() => { galRaf = 0; syncGallery(tr); });
-    }, { capture: true, passive: true });
-
     document.addEventListener("click", (e) => {
-      const gb = e.target.closest("[data-gal]");
-      if (gb) {
-        const tr = $(".gallery__track", gb.parentElement);
-        const rtl = document.documentElement.dir === "rtl" ? -1 : 1;
-        tr.scrollBy({ left: Number(gb.dataset.gal) * tr.clientWidth * rtl, behavior: REDUCED ? "auto" : "smooth" });
-        return;
-      }
       const el = e.target.closest("[data-whatsapp], .speak, .phrase, [data-tsh], [data-topic], [data-ai-link], [data-open-ai]");
       if (!el) return;
       if (el.matches("[data-whatsapp]")) toast(t("toast.whatsapp"));
@@ -458,55 +398,6 @@
     $$("main section[id]").forEach((s) => io.observe(s));
   }
 
-  /* ---------- hero video (only on capable connections) ---------- */
-  function wantsVideo() {
-    if (REDUCED) return false;
-    const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || ""))) return false;
-    return true;
-  }
-  function loadHeroVideo() {
-    const slot = $("#heroVideo");
-    if (!slot || !wantsVideo()) return; // the photo stays
-    const v = document.createElement("video");
-    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
-    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
-    v.preload = "auto";
-    v.poster = $(".hero__media img").currentSrc || "images/hero-960.jpg";
-    // Upright phones get a 540×960 portrait cut (~0.8 MB) instead of the 16:9 720p file (~1.6 MB)
-    const name = window.matchMedia("(orientation: portrait)").matches ? "dar-hero-portrait" : "dar-hero-720";
-    v.innerHTML = `<source src="media/${name}.webm" type="video/webm"><source src="media/${name}.mp4" type="video/mp4">`;
-    v.addEventListener("playing", () => { v.classList.add("is-playing"); $(".hero").classList.add("has-video"); }, { once: true });
-    v.addEventListener("error", () => v.remove(), true);
-    slot.appendChild(v);
-    const p = v.play(); if (p && p.catch) p.catch(() => {}); // autoplay refused: photo stays visible
-    if ("IntersectionObserver" in window) { // pause when scrolled away to save battery and data
-      new IntersectionObserver(([e]) => { if (e.isIntersecting) { const q = v.play(); if (q && q.catch) q.catch(() => {}); } else v.pause(); })
-        .observe($(".hero"));
-    }
-  }
-  function afterLoad(fn) {
-    const go = () => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 1200));
-    document.readyState === "complete" ? go() : window.addEventListener("load", go, { once: true });
-  }
-
-  /* ---------- Ken Burns on section photos only while visible ---------- */
-  function observeBanners() {
-    if (REDUCED || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-inview", e.isIntersecting)), { rootMargin: "0px 0px -10% 0px" });
-    $$(".banner, .teaser").forEach((el) => io.observe(el));
-  }
-
-  /* ---------- photo credits from data.js ---------- */
-  function renderCredits() {
-    const named = Object.entries(CREDITS.photos).filter(([, who]) => who);
-    const unnamed = Object.keys(CREDITS.photos).length - named.length;
-    let text = "Photos: " + (named.length ? named.map(([k, who]) => `${who} (${k})`).join(", ") : CREDITS_FALLBACK);
-    if (named.length && unnamed) text += "; other photos: " + CREDITS_FALLBACK;
-    text += ". Video: " + CREDITS.video + ".";
-    $("#credits").textContent = text;
-  }
-
   /* ---------- offline (GitHub Pages / localhost) ---------- */
   function registerSW() {
     if (!("serviceWorker" in navigator)) return;
@@ -523,8 +414,5 @@
   cycleMock();
   if (!REDUCED) setInterval(cycleMock, 3200);
   observe();
-  observeBanners();
-  renderCredits();
-  afterLoad(loadHeroVideo);
   registerSW();
 })();

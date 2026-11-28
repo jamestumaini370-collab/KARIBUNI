@@ -16,9 +16,6 @@ const CONFIG = {
   /* Replace with your real number: country code + number, digits only.
      The placeholder below is not a valid Tanzanian number. */
   BUSINESS_WHATSAPP: "255000000000",
-  /* Demo mode: every venue shows "Open now" so the demo never looks closed.
-     Set to false to show real open/closed status from the opening hours below. */
-  DEMO_MODE: true,
   SITE_URL: "https://jamestumaini370-collab.github.io/KARIBUNI/"
 };
 
@@ -123,9 +120,6 @@ const I18N = {
 
     "btn.whatsapp": "Book on WhatsApp",
     "btn.whatsappChat": "Chat on WhatsApp",
-    "gal.prev": "Previous photo",
-    "gal.next": "Next photo",
-    "gal.photos": "Photos of",
     "toast.whatsapp": "Demo: this would open WhatsApp",
 
     "sw.kicker": "Jifunze · Learn",
@@ -311,9 +305,6 @@ const I18N = {
 
     "btn.whatsapp": "Réserver sur WhatsApp",
     "btn.whatsappChat": "Écrire sur WhatsApp",
-    "gal.prev": "Photo précédente",
-    "gal.next": "Photo suivante",
-    "gal.photos": "Photos de",
     "toast.whatsapp": "Démo : ceci ouvrirait WhatsApp",
 
     "sw.kicker": "Jifunze · Apprendre",
@@ -499,9 +490,6 @@ const I18N = {
 
     "btn.whatsapp": "Weka nafasi WhatsApp",
     "btn.whatsappChat": "Ongea WhatsApp",
-    "gal.prev": "Picha iliyotangulia",
-    "gal.next": "Picha inayofuata",
-    "gal.photos": "Picha za",
     "toast.whatsapp": "Mfano: hapa WhatsApp ingefunguka",
 
     "sw.kicker": "Jifunze",
@@ -687,9 +675,6 @@ const I18N = {
 
     "btn.whatsapp": "احجز عبر واتساب",
     "btn.whatsappChat": "تواصل عبر واتساب",
-    "gal.prev": "الصورة السابقة",
-    "gal.next": "الصورة التالية",
-    "gal.photos": "صور",
     "toast.whatsapp": "تجريبي: هنا سيُفتح واتساب",
 
     "sw.kicker": "Jifunze · تعلّم",
@@ -829,44 +814,6 @@ const LISTINGS = {
       tags: ["Minibus", "Up to 14 people", "French"], price: "From TSh 150,000 / trip", text: "Air-conditioned minibus for fan groups and day trips.", icon: "bus" }
   ]
 };
-
-/* ---------------------------------------------------------
-   CARD GALLERIES — 3 photos per card, swipeable.
-   Names refer to images/gallery/<name>-360|720.webp|jpg, made by
-   tools/make-images.py from images/originals/<name>.jpg.
-   Each card starts on a different photo so the row doesn't repeat.
-   TODO when uploaded: add fans3, food2, food3 and swap them in below.
-   --------------------------------------------------------- */
-const GALLERY = {
-  watch:   ["fans1", "fans2", "watch"],      // fans3 not uploaded yet → stadium photo
-  eat:     ["food1", "eat", "zanzibar"],     // food2, food3 not uploaded yet
-  stay:    ["eat", "hero", "zanzibar"],
-  drivers: ["transport", "hero", "eat"]
-};
-const PHOTOS = {
-  fans1:     "Packed football stadium under floodlights at night",
-  fans2:     "Fans in green and white filling the stands of a stadium",
-  food1:     "A plate of pilau rice with beef and fresh kachumbari salad",
-  watch:     "Aerial view of a football stadium in Dar es Salaam",
-  eat:       "Dar es Salaam city centre and harbour on a sunny day",
-  hero:      "The Tanzanite Bridge and the Dar es Salaam skyline at sunset",
-  zanzibar:  "A wooden boat on clear turquoise water off Zanzibar",
-  transport: "View from a motorbike taxi riding through Dar es Salaam"
-};
-
-/* ---------------------------------------------------------
-   CREDITS — fill in each photographer's name (and source) when you
-   have it. Named photos are listed one by one in the footer; any
-   left empty are covered by CREDITS_FALLBACK.
-   --------------------------------------------------------- */
-const CREDITS = {
-  video: "Peter Chilumba (Pexels)",
-  photos: {
-    hero: "", watch: "", eat: "", transport: "", zanzibar: "",
-    fans1: "", fans2: "", food1: ""
-  }
-};
-const CREDITS_FALLBACK = "Alex Levis (Pexels), Unsplash and Pexels contributors";
 
 /* Swahili phrase cards: phrase + simple pronunciation guide.
    Meaning and tip come from I18N "sw.N.meaning" / "sw.N.tip". */
