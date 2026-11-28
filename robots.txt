@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jamestumaini370-collab.github.io/KARIBUNI/sitemap.xml

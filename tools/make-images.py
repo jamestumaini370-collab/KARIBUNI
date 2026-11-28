@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""
+Make responsive web images for KaribuFans.
+
+Reads   images/originals/<name>.jpg
+Writes  images/<name>-480.webp|jpg, -960, -1600  (each kept under ~250 KB)
+
+Usage (from the repo root):   python3 tools/make-images.py
+Needs Pillow:                 pip install Pillow
+Add a new photo by dropping it in images/originals/ and running this again.
+"""
+from pathlib import Path
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "images" / "originals"
+OUT = ROOT / "images"
+WIDTHS = [480, 720, 960, 1600]
+# Photos used full-width in sections (hero, banners, teaser). Others only get gallery crops.
+SECTION_PHOTOS = {"hero", "watch", "eat", "transport", "zanzibar"}
+MAX_BYTES = 250 * 1024
+
+
+def save_under_limit(img, path, fmt):
+    """Save with the highest quality that keeps the file under MAX_BYTES."""
+    for q in (82, 76, 70, 64, 58, 52, 46):
+        opts = {"quality": q, "optimize": True}
+        if fmt == "JPEG":
+            opts["progressive"] = True
+        else:
+            opts["method"] = 6
+        img.save(path, fmt, **opts)
+        if path.stat().st_size <= MAX_BYTES:
+            return q
+    return q
+
+
+# Extra portrait crops for phones: name -> (horizontal focus 0..1, widths)
+PORTRAIT_CROPS = {"hero": (0.6, [540, 720, 900])}
+
+
+def portrait_crops(name, im):
+    if name not in PORTRAIT_CROPS:
+        return
+    focus, widths = PORTRAIT_CROPS[name]
+    cw = round(im.height * 9 / 16)
+    left = min(max(0, round(im.width * focus - cw / 2)), im.width - cw)
+    crop = im.crop((left, 0, left + cw, im.height))
+    for w in widths:
+        h = round(w * 16 / 9)
+        small = crop.resize((w, h), Image.LANCZOS)
+        for ext, fmt in (("webp", "WEBP"), ("jpg", "JPEG")):
+            path = OUT / f"{name}-portrait-{w}.{ext}"
+            q = save_under_limit(small, path, fmt)
+            print(f"{path.name:24} {w}x{h}  q{q}  {path.stat().st_size // 1024} KB")
+
+
+# Small 4:3 crops for the swipeable card galleries: images/gallery/<name>-360|720.webp|jpg
+GALLERY_WIDTHS = [360, 720]
+GALLERY_MAX_BYTES = 90 * 1024
+
+
+def gallery_crops(name, im):
+    out = OUT / "gallery"
+    out.mkdir(exist_ok=True)
+    target = 4 / 3
+    if im.width / im.height > target:          # too wide: crop the sides
+        cw = round(im.height * target)
+        left = (im.width - cw) // 2
+        crop = im.crop((left, 0, left + cw, im.height))
+    else:                                      # too tall: crop top and bottom
+        ch = round(im.width / target)
+        top = (im.height - ch) // 2
+        crop = im.crop((0, top, im.width, top + ch))
+    for w in GALLERY_WIDTHS:
+        small = crop.resize((w, round(w * 3 / 4)), Image.LANCZOS)
+        for ext, fmt in (("webp", "WEBP"), ("jpg", "JPEG")):
+            path = out / f"{name}-{w}.{ext}"
+            for q in (78, 70, 62, 54):
+                opts = {"quality": q, "optimize": True}
+                opts.update({"progressive": True} if fmt == "JPEG" else {"method": 6})
+                small.save(path, fmt, **opts)
+                if path.stat().st_size <= GALLERY_MAX_BYTES:
+                    break
+            note = "  (source is smaller - replace with a bigger photo)" if crop.width < w else ""
+            print(f"gallery/{path.name:22} {path.stat().st_size // 1024} KB{note}")
+
+
+def main():
+    for src in sorted(SRC.glob("*.jpg")):
+        name = src.stem.lower()
+        im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+        portrait_crops(name, im)
+        gallery_crops(name, im)
+        if name not in SECTION_PHOTOS:   # gallery-only photos don't need the large sizes
+            continue
+        for w in WIDTHS:
+            if w > im.width:
+                continue
+            h = round(im.height * w / im.width)
+            small = im.resize((w, h), Image.LANCZOS)
+            for ext, fmt in (("webp", "WEBP"), ("jpg", "JPEG")):
+                path = OUT / f"{name}-{w}.{ext}"
+                q = save_under_limit(small, path, fmt)
+                print(f"{path.name:24} {w}x{h}  q{q}  {path.stat().st_size // 1024} KB")
+
+
+if __name__ == "__main__":
+    main()
