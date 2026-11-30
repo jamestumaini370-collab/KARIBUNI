@@ -363,6 +363,17 @@
     $$("main section[id]").forEach((s) => io.observe(s));
   }
 
+  /* ---------- photo credits (from data.js, confirmed sources only) ---------- */
+  function renderCredits() {
+    const el = $("#credits");
+    const done = PHOTO_CREDITS.filter((c) => c.by);
+    if (!el || !done.length) { if (el) el.hidden = true; return; }
+    el.innerHTML = "Photos: " + done.map((c) => {
+      const label = `${esc(c.what)} — ${esc(c.by)}${c.site ? " on " + esc(c.site) : ""}`;
+      return c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${label}</a>` : label;
+    }).join(" · ");
+  }
+
   /* ---------- visitor counter (GoatCounter: no cookies, no personal data) ---------- */
   function loadCounter() {
     const code = CONFIG.GOATCOUNTER;
@@ -390,6 +401,7 @@
   cycleMock();
   if (!REDUCED) setInterval(cycleMock, 3200);
   observe();
+  renderCredits();
   loadCounter();
   registerSW();
 })();

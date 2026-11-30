@@ -765,6 +765,20 @@ const JINA = {
   biz:   "Fimbo ya mbali haiui nyoka"
 };
 
+/* ---------------------------------------------------------
+   PHOTO CREDITS — one line per photo, shown in the footer with a link.
+   Only photos with a confirmed source are listed. Pexels/Unsplash photos are
+   free to use; credit is not required but we give it anyway.
+   Leave `by` empty for a photo whose source is not confirmed yet.
+   --------------------------------------------------------- */
+const PHOTO_CREDITS = [
+  { what: "Tanzanite Bridge", by: "Alex Levis", site: "Pexels", url: "https://www.pexels.com/photo/tanzanite-bridge-in-dar-es-salaam-tanzania-18218728/" },
+  { what: "Stadium",          by: "", site: "", url: "" },  // TODO: Pexels link (likely Alex Levis)
+  { what: "Zanzibar boat",    by: "", site: "", url: "" },  // TODO: source, or remove the photo
+  { what: "Pilau",            by: "", site: "", url: "" },  // TODO: photographer
+  { what: "Bajaji",           by: "", site: "", url: "" }   // TODO: photographer
+];
+
 /* Swahili phrase cards: phrase + simple pronunciation guide.
    Meaning and tip come from I18N "sw.N.meaning" / "sw.N.tip". */
 const PHRASES = [
