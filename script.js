@@ -327,13 +327,22 @@
 
   /* ---------- observers: dock after hero, current nav link ---------- */
   function observe() {
-    if (!("IntersectionObserver" in window)) return;
-    const dock = $("#dock");
-    new IntersectionObserver(([e]) => {
-      const show = !e.isIntersecting;
+    // "Plan my matchday" bar (phones): shown between the end of the hero and the end of the planner.
+    // Hidden once you scroll past the planner; shown again when you scroll back up to it.
+    const dock = $("#dock"), hero = $(".hero"), planner = $("#matchday"), header = $(".nav");
+    let dockRaf = 0;
+    const updateDock = () => {
+      dockRaf = 0;
+      const top = header.getBoundingClientRect().bottom;
+      const show = hero.getBoundingClientRect().bottom <= top && planner.getBoundingClientRect().bottom > top + 80;
       dock.classList.toggle("is-visible", show);
       document.body.classList.toggle("has-dock", show);
-    }, { threshold: 0 }).observe($(".hero"));
+    };
+    const queueDock = () => { if (!dockRaf) dockRaf = requestAnimationFrame(updateDock); };
+    window.addEventListener("scroll", queueDock, { passive: true });
+    window.addEventListener("resize", queueDock);
+    updateDock();
+    if (!("IntersectionObserver" in window)) return;
 
     // Highlight the burger link and the section-bar pill for the section in the middle of the screen
     const links = $$("#navLinks a");

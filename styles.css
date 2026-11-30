@@ -286,6 +286,16 @@ html[lang="ar"] .demo-badge { letter-spacing: 0; }
 .pill.is-active { background: var(--sun); border-color: var(--sun); color: var(--ocean); }
 .pill__emoji { font-size: 1.1rem; line-height: 1; }
 @media (min-width: 768px) { .secnav__track { justify-content: center; } }
+/* Phones: four equal buttons on one row, icon above label, no sideways scrolling */
+@media (max-width: 559px) {
+  .secnav__track { gap: 4px; overflow-x: visible; scroll-snap-type: none; }
+  .pill {
+    flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 1px;
+    min-height: 46px; padding: 3px 2px; border-radius: 14px;
+    font-size: 14px; line-height: 1.1; text-align: center; white-space: nowrap;
+  }
+  .pill__emoji { font-size: 1rem; }
+}
 
 
 /* ---------- Photos: one warm grade for the whole set ---------- */
@@ -533,7 +543,14 @@ html[lang="ar"] .soon-badge { letter-spacing: 0; }
 .empty { grid-column: 1 / -1; padding: var(--s4); text-align: center; border: 2px dashed var(--line); border-radius: var(--r3); color: var(--text-2); }
 
 /* ---------- Swahili ---------- */
-.phrases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); align-items: start; }
+/* Every card gets the height of the tallest one, so rows line up evenly */
+.phrases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--s2); align-items: stretch; }
+/* stretch each card to its grid row without percentage heights (those confuse the row sizing) */
+.phrases .phrase-card { display: flex; }
+.phrases .phrase { flex: 1; display: flex; }
+.phrases .phrase__inner { flex: 1; }
+/* the phrase title is at least as tall as the speaker button, so the pronunciation starts below it */
+.phrase__front strong, .phrase__back strong { min-height: 40px; }
 @media (min-width: 900px) { .phrases { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); } }
 .phrase-card { position: relative; min-width: 0; }
 .phrase { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: start; perspective: 1000px; border-radius: var(--r2); }
@@ -551,7 +568,7 @@ html[lang="ar"] .soon-badge { letter-spacing: 0; }
 .phrase__front strong { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.05rem, 4.4vw, 1.5rem); line-height: 1.1; padding-inline-end: 44px; color: var(--ocean); }
 .phrase__say { font-size: .76rem; color: #5A6B78; font-weight: 600; overflow-wrap: anywhere; direction: ltr; text-align: start; }
 .phrase__meaning { font-size: .92rem; font-weight: 700; color: #24465D; margin-top: 2px; }
-.phrase__hint { margin-top: 4px; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--turq-ink); padding-bottom: 6px; }
+.phrase__hint { margin-top: auto; padding-top: 8px; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--turq-ink); padding-bottom: 6px; }
 .phrase__back { background: var(--sun); color: var(--ocean); transform: rotateY(180deg); box-shadow: 0 6px 0 var(--sun-deep); font-size: .88rem; line-height: 1.4; }
 .phrase__back strong { font-family: var(--f-display); font-weight: 800; font-size: 1.1rem; padding-inline-end: 44px; }
 .speak {
