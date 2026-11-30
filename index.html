@@ -189,7 +189,7 @@
           <svg class="head__motif" aria-hidden="true"><use href="#m-cashew"/></svg>
           <p class="kicker" data-i18n="match.kicker">Matchday planner</p>
           <h2 id="matchTitle" data-i18n="match.title">Benjamin Mkapa Stadium</h2>
-          <p class="head__intro" data-i18n="match.intro">Set your kick-off time. We count back from the whistle and build your day.</p>
+          <p class="head__intro" data-i18n="match.intro">Going to a match at Benjamin Mkapa Stadium? Set your kick-off time and we count back from the whistle. Times are suggestions only.</p>
           <p class="jina"><span class="jina__sw" lang="sw" data-jina="match">Mwenda pole hajikwai</span><span class="jina__tr" data-i18n="jina.match">Whoever goes slowly does not stumble.</span></p>
         </header>
 
@@ -210,19 +210,19 @@
             <ol class="timeline" id="timeline">
               <li data-offset="-240" data-step-key="t1">
                 <p class="timeline__when"><b class="timeline__clock">16:00</b><span data-i18n="match.t1.time">−4 h</span></p>
-                <div class="timeline__body"><h3 data-i18n="match.t1.title">Eat well</h3><p data-i18n="match.t1.text">A proper meal — pilau, chips mayai or grilled fish. Drink plenty of water; Dar is hot and humid.</p></div>
+                <div class="timeline__body"><h3 data-i18n="match.t1.title">Eat well</h3><p data-i18n="match.t1.text">Have a proper meal and drink plenty of water — Dar is hot and humid.</p></div>
               </li>
               <li data-offset="-180" data-step-key="t2">
                 <p class="timeline__when"><b class="timeline__clock">17:00</b><span data-i18n="match.t2.time">−3 h</span></p>
-                <div class="timeline__body"><h3 data-i18n="match.t2.title">Leave for the stadium</h3><p data-i18n="match.t2.text">Traffic around Temeke builds up fast. Leave early and carry cash for transport.</p></div>
+                <div class="timeline__body"><h3 data-i18n="match.t2.title">Leave for the stadium</h3><p data-i18n="match.t2.text">Roads near the stadium can get busy on matchdays. Leave early and carry some cash for transport.</p></div>
               </li>
               <li data-offset="-90" data-step-key="t3">
                 <p class="timeline__when"><b class="timeline__clock">18:30</b><span data-i18n="match.t3.time">−90 min</span></p>
-                <div class="timeline__body"><h3 data-i18n="match.t3.title">At the gates</h3><p data-i18n="match.t3.text">Allow time for queues and security checks. Keep your bag small.</p></div>
+                <div class="timeline__body"><h3 data-i18n="match.t3.title">At the gates</h3><p data-i18n="match.t3.text">Leave time for queues and security checks. Check your ticket for gate details and bag rules.</p></div>
               </li>
               <li data-offset="120" data-approx="1" data-step-key="t4">
                 <p class="timeline__when"><b class="timeline__clock">~22:00</b><span data-i18n="match.t4.time">After</span></p>
-                <div class="timeline__body"><h3 data-i18n="match.t4.title">After the final whistle</h3><p data-i18n="match.t4.text">Wait 20–30 minutes for the crowds to thin. Agree your ride's price before you get in.</p></div>
+                <div class="timeline__body"><h3 data-i18n="match.t4.title">After the final whistle</h3><p data-i18n="match.t4.text">Let the crowds thin before you leave. Agree the fare before you get in.</p></div>
               </li>
             </ol>
 
@@ -243,10 +243,9 @@
             <div class="transport__card">
               <div class="transport__head">
                 <h3 data-i18n="match.transport">Getting there</h3>
-                <span class="demo-badge" data-i18n="demo.badge">Demo content</span>
               </div>
               <ul class="transport__list" id="transportList"></ul>
-              <p class="fineprint" data-i18n="demo.prices">Example prices only — demo content.</p>
+              <p class="fineprint" data-i18n="price.note">Approximate prices only — always check locally.</p>
             </div>
           </aside>
         </div>
@@ -272,11 +271,7 @@
           </div>
         </div>
         <div class="toolbar">
-          <p class="toolbar__intro" data-i18n="watch.intro">Big screens, good food and loud, happy crowds.</p>
-          <div class="toolbar__end">
-            <span class="demo-badge" data-i18n="demo.badge">Demo content</span>
-            <label class="switch"><input type="checkbox" id="filterWatch" data-filter="watch"><span class="switch__track" aria-hidden="true"></span><span data-i18n="filter.openOnly">Open now</span></label>
-          </div>
+          <p class="toolbar__intro" data-i18n="watch.intro">Fan spots, restaurants and big screens — real venues are being added now.</p>
         </div>
         <div class="cards" id="watchList"></div>
       </div>
@@ -305,10 +300,6 @@
             <button type="button" role="tab" id="tab-eat" aria-controls="panel" aria-selected="true" data-tab="eat" data-i18n="eat.tabEat">Eat</button>
             <button type="button" role="tab" id="tab-stay" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="stay" data-i18n="eat.tabStay">Stay</button>
             <button type="button" role="tab" id="tab-drivers" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="drivers" data-i18n="eat.tabDrivers">Drivers</button>
-          </div>
-          <div class="toolbar__end">
-            <span class="demo-badge" data-i18n="demo.badge">Demo content</span>
-            <label class="switch"><input type="checkbox" id="filterPanel" data-filter="panel"><span class="switch__track" aria-hidden="true"></span><span data-i18n="filter.openOnly">Open now</span></label>
           </div>
         </div>
         <div class="cards" id="panel" role="tabpanel" aria-labelledby="tab-eat"></div>
@@ -347,7 +338,7 @@
           <div class="teaser__text">
             <p class="kicker kicker--light" data-i18n="zan.kicker">Coming soon</p>
             <h2 id="zanTitle" data-i18n="zan.title">Zanzibar</h2>
-            <p class="teaser__body" data-i18n="zan.text">Spice island, Stone Town, turquoise water — a fast ferry from Dar.</p>
+            <p class="teaser__body" data-i18n="zan.text">Spice island, Stone Town and turquoise water, a ferry ride from Dar. Our Zanzibar and Arusha guides are coming soon.</p>
             <p class="jina jina--light"><span class="jina__sw" lang="sw" data-jina="zan">Polepole ndio mwendo</span><span class="jina__tr" data-i18n="jina.zan">Slowly is the way to go.</span></p>
           </div>
         </article>
@@ -367,7 +358,6 @@
           <article class="tile converter reveal">
             <div class="converter__head">
               <h3 data-i18n="conv.title">Quick converter</h3>
-              <span class="demo-badge" data-i18n="demo.badge">Demo content</span>
             </div>
             <label for="tshAmount" class="converter__label" data-i18n="conv.amount">Amount in TSh</label>
             <div class="converter__input">
@@ -379,22 +369,22 @@
               <div><span>USD</span><strong id="outUSD">$4.00</strong></div>
               <div><span>EUR</span><strong id="outEUR">€3.70</strong></div>
             </div>
-            <p class="fineprint" data-i18n="conv.hint">Demo exchange rates — check a live rate before you pay.</p>
+            <p class="fineprint" data-i18n="conv.hint">Approximate rate for guidance only — check the current rate before you pay.</p>
           </article>
           <article class="tile reveal">
             <span class="tile__icon" aria-hidden="true"><svg><use href="#i-cash"/></svg></span>
             <h3 data-i18n="info.money">Money</h3>
-            <p data-i18n="info.moneyText">Carry Tanzanian shillings (TSh) in cash for bajaji, street food and markets. Mobile money like M-Pesa is everywhere; cards work in bigger hotels and malls.</p>
+            <p data-i18n="info.moneyText">Tanzania's currency is the shilling (TSh). Carry some cash for small purchases and transport. Mobile money and cards are accepted in some places — ask before you pay.</p>
           </article>
           <article class="tile reveal">
             <span class="tile__icon" aria-hidden="true"><svg><use href="#i-sim"/></svg></span>
             <h3 data-i18n="info.sim">SIM card</h3>
-            <p data-i18n="info.simText">Buy a local SIM at an official shop or the airport — bring your passport to register. Data bundles are cheap.</p>
+            <p data-i18n="info.simText">Local SIM cards are sold at official mobile network shops. Bring your passport — SIM registration needs ID.</p>
           </article>
           <article class="tile reveal">
             <span class="tile__icon" aria-hidden="true"><svg><use href="#i-ferry"/></svg></span>
             <h3 data-i18n="info.ferry">Zanzibar ferry</h3>
-            <p data-i18n="info.ferryText">Fast ferries run from Dar es Salaam port to Stone Town. Buy tickets at official counters only and arrive early.</p>
+            <p data-i18n="info.ferryText">Ferries link Dar es Salaam and Zanzibar. Buy tickets only from official ticket offices and check departure times locally.</p>
           </article>
           <article class="tile reveal">
             <span class="tile__icon" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>
@@ -408,12 +398,13 @@
 
     <!-- 10. FOR BUSINESSES -->
     <section class="section" id="business" aria-labelledby="bizTitle">
+      <span id="get-featured"></span>
       <div class="wrap">
         <div class="biz reveal">
           <div class="biz__text">
             <p class="kicker kicker--sun" data-i18n="biz.kicker">For local businesses</p>
             <h2 id="bizTitle" data-i18n="biz.title">Own a business in Dar, Arusha or Zanzibar?</h2>
-            <p class="biz__intro" data-i18n="biz.intro">Thousands of football fans will search for food, rooms and rides. Be easy to find — in their language.</p>
+            <p class="biz__intro" data-i18n="biz.intro">Football fans from across Africa will be looking for food, rooms and rides. Be easy to find — in their language.</p>
             <ul class="package">
               <li><span class="check" aria-hidden="true"></span><span data-i18n="biz.p1">Website in English, French, Swahili and Arabic</span></li>
               <li><span class="check" aria-hidden="true"></span><span data-i18n="biz.p2">WhatsApp booking button</span></li>
@@ -421,7 +412,7 @@
               <li><span class="check" aria-hidden="true"></span><span data-i18n="biz.p4">Featured spot in this fan guide</span></li>
             </ul>
             <div class="biz__cta">
-              <a class="btn btn--sun btn--lg" id="featuredBtn" href="https://wa.me/" target="_blank" rel="noopener">
+              <a class="btn btn--sun btn--lg" id="featuredBtn" data-list-link href="https://wa.me/" target="_blank" rel="noopener">
                 <svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="biz.cta">Get featured</span>
               </a>
               <span class="biz__note" data-i18n="biz.ctaNote">Opens WhatsApp</span>
@@ -430,25 +421,24 @@
           </div>
 
           <div class="phone-wrap">
-            <p class="phone-wrap__label"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="biz.preview">Live preview · sample business</span></p>
+            <p class="phone-wrap__label"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="biz.preview">Example design · your business here</span></p>
             <div class="phone" aria-hidden="true">
               <div class="phone__notch"></div>
               <div class="phone__screen" id="mockScreen">
                 <div class="mock__langs" dir="ltr"><span data-m="en">EN</span><span data-m="fr">FR</span><span data-m="sw">SW</span><span data-m="ar">AR</span></div>
                 <div class="mock__hero">
-                  <span class="mock__stars">★★★★★ 4.8</span>
-                  <strong>Mama Zawadi's</strong>
-                  <em id="mockTag">Fresh pilau, every day</em>
+                  <strong>Your Business</strong>
+                  <em id="mockTag">Your tagline here</em>
                 </div>
-                <p class="mock__h" id="mockMenu">Today's menu</p>
+                <p class="mock__h" id="mockMenu">Menu &amp; prices</p>
                 <ul class="mock__menu">
-                  <li><span>Pilau ya kuku</span><b>8,000</b></li>
-                  <li><span>Wali na maharage</span><b>6,000</b></li>
-                  <li><span>Juisi ya embe</span><b>3,000</b></li>
+                  <li><span>Pilau</span><b>TSh …</b></li>
+                  <li><span>Chips mayai</span><b>TSh …</b></li>
+                  <li><span>Juisi ya embe</span><b>TSh …</b></li>
                 </ul>
-                <p class="mock__open" id="mockOpen">Open today 11:00–23:00</p>
+                <p class="mock__open" id="mockOpen">Opening hours</p>
                 <div class="mock__wa" id="mockWa">Book on WhatsApp</div>
-                <div class="mock__map"><span></span><b>Upanga, Dar es Salaam</b></div>
+                <div class="mock__map"><span></span><b>Dar es Salaam</b></div>
               </div>
             </div>
           </div>
@@ -470,7 +460,7 @@
         <!-- English disclaimer is always shown; a translation is added below it in other languages -->
         <p class="footer__disclaimer" lang="en" dir="ltr">Unofficial fan guide. Not affiliated with CAF or the tournament organisers.</p>
         <p class="footer__translated" data-i18n="footer.disclaimer"></p>
-        <p data-i18n="footer.demo">All businesses, venues, prices and times on this page are invented demo content.</p>
+        <p data-i18n="footer.privacy">We count visits anonymously with GoatCounter — no cookies, no personal data.</p>
         <p class="footer__credits" lang="en" dir="ltr">Photos: Alex Levis (Pexels), Unsplash and Pexels contributors.</p>
         <p class="footer__copy" dir="ltr">© 2026 KaribuFans</p>
       </div>
@@ -483,14 +473,14 @@
     <button type="button" class="btn-icon dock__ask" data-open-ai aria-haspopup="dialog" data-i18n-aria="ai.open" aria-label="Ask KaribuFans"><svg aria-hidden="true"><use href="#i-chat"/></svg></button>
   </div>
 
-  <!-- Ask KaribuFans (scripted demo) -->
+  <!-- Ask KaribuFans (quick scripted answers) -->
   <div class="ai-backdrop" id="aiBackdrop" hidden></div>
   <section class="ai" id="aiPanel" role="dialog" aria-modal="true" aria-labelledby="aiTitle" hidden>
     <header class="ai__head">
       <span class="ai__orb" aria-hidden="true"></span>
       <div>
         <h2 id="aiTitle" data-i18n="ai.title">Ask KaribuFans</h2>
-        <p data-i18n="ai.badge">Demo assistant · scripted answers</p>
+        <p data-i18n="ai.badge">Quick answers · not a live chat</p>
       </div>
       <button type="button" class="ai__close" id="aiClose" data-i18n-aria="ai.close" aria-label="Close">×</button>
     </header>
@@ -502,8 +492,6 @@
       <button type="submit" class="ai__send" data-i18n-aria="ai.send" aria-label="Send"><svg class="flip" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </form>
   </section>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js" defer></script>
   <script src="script.js" defer></script>

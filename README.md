@@ -1,11 +1,11 @@
-# KaribuFans — Dar es Salaam fan guide (demo)
+# KaribuFans — Dar es Salaam fan guide
 
 An **unofficial**, multilingual fan guide (English · Français · Kiswahili · العربية) for football
 fans visiting Dar es Salaam in June–July 2027. Plain HTML, CSS and JavaScript — no frameworks,
 no build step. Works offline after the first visit.
 
 > Unofficial fan guide. Not affiliated with CAF or the tournament organisers.
-> All businesses, venues, prices and times are invented demo content.
+> Prices and exchange rates are approximate — always check locally.
 
 ## Files
 

@@ -15,7 +15,6 @@
   let lang = "en";
   let activeTab = "eat";
   let kickoff = 20 * 60;
-  const filters = { watch: false, panel: false };
 
   /* ---------- helpers ---------- */
   const $ = (s, r = document) => r.querySelector(s);
@@ -28,42 +27,26 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
   };
   const darNow = () => new Date(Date.now() + 3 * 3600e3); // UTC fields = Dar local time
-  const toMin = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
   const fmtMin = (m) => { m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ":" + pad(m % 60); };
   const icon = (name) => `<span class="icon-badge" aria-hidden="true"><svg><use href="#i-${name}"/></svg></span>`;
 
-  /* ---------- opening hours ---------- */
-  function openState(item) {
-    const o = toMin(item.open), c = toMin(item.close);
-    if (o === 0 && c >= 1440) return "always";
-    const d = darNow(), now = d.getUTCHours() * 60 + d.getUTCMinutes();
-    return (c > o ? now >= o && now < c : now >= o || now < c) ? "open" : "closed";
-  }
-  const statusHTML = (s) => s === "closed"
-    ? `<span class="status status--closed">${esc(t("open.closed"))}</span>`
-    : `<span class="status status--open">${esc(t(s === "always" ? "open.always" : "open.now"))}</span>`;
+  /* WhatsApp link to the KaribuFans number with a pre-filled message (always in English, as requested) */
+  const listUrl = () => `https://wa.me/${CONFIG.BUSINESS_WHATSAPP}?text=${encodeURIComponent(CONFIG.LISTING_MESSAGE)}`;
+  if (/^2550+$/.test(CONFIG.BUSINESS_WHATSAPP)) console.warn("KaribuFans: set CONFIG.BUSINESS_WHATSAPP in data.js before launch.");
 
-  /* ---------- renderers ---------- */
-  function cardHTML(item, btnKey) {
-    const s = openState(item);
-    const hours = s === "always" ? "" : `<span class="card__time"><svg aria-hidden="true"><use href="#i-clock"/></svg>${esc(item.open)}–${esc(item.close)}</span>`;
-    return `<article class="card" lang="en">
-      <div class="card__top">${icon(item.icon)}<div><h3>${esc(item.name)}</h3><p class="card__area">${esc(item.area)}</p></div></div>
-      <div class="card__meta" lang="${lang}">${statusHTML(s)}${hours}${item.note ? `<span class="card__note" lang="en">${esc(item.note)}</span>` : ""}</div>
-      ${item.price ? `<p class="card__price">${esc(item.price)}</p>` : ""}
-      <p class="card__text">${esc(item.text)}</p>
-      <ul class="tags">${item.tags.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-      <button type="button" class="btn btn--wa" data-whatsapp lang="${lang}"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>${esc(t(btnKey))}</span></button>
+  /* ---------- "Coming soon" listing cards (no invented businesses) ---------- */
+  const CAT_ICON = { watch: "screen", eat: "bowl", stay: "bed", drivers: "bajaji" };
+  function soonHTML(cat) {
+    return `<article class="card card--soon">
+      <div class="card__top">${icon(CAT_ICON[cat])}<div><p class="soon-badge">${esc(t("soon.badge"))}</p><h3>${esc(t("soon.title"))}</h3></div></div>
+      <p class="card__text">${esc(t("soon." + cat))}</p>
+      <a class="btn btn--wa" href="${listUrl()}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>${esc(t("soon.btn"))}</span></a>
     </article>`;
   }
-  function listHTML(items, btnKey, openOnly) {
-    const shown = openOnly ? items.filter((i) => openState(i) !== "closed") : items;
-    return shown.length ? shown.map((i) => cardHTML(i, btnKey)).join("") : `<p class="empty">${esc(t("empty.none"))}</p>`;
-  }
-  const renderWatch = () => { $("#watchList").innerHTML = listHTML(LISTINGS.watch, "btn.whatsapp", filters.watch); };
+  const renderWatch = () => { $("#watchList").innerHTML = soonHTML("watch"); };
   function renderTab() {
     const panel = $("#panel");
-    panel.innerHTML = listHTML(LISTINGS[activeTab], activeTab === "drivers" ? "btn.whatsappChat" : "btn.whatsapp", filters.panel);
+    panel.innerHTML = soonHTML(activeTab);
     panel.setAttribute("aria-labelledby", "tab-" + activeTab);
   }
   function renderTransport() {
@@ -138,7 +121,7 @@
     $("#langSelect").value = lang;
 
     renderTransport(); renderWatch(); renderTab(); renderPhrases(); renderPresets(); renderChips();
-    updatePlanner(false); tickCountdown(); updateFeaturedLink();
+    updatePlanner(false); tickCountdown();
     if (save) store.set(STORAGE_KEY, lang);
   }
   function detectLang() {
@@ -172,7 +155,6 @@
     if (m === lastMin) return;
     $("#darClock").textContent = pad(d.getUTCHours()) + ":" + pad(m);
     tickCountdown();
-    if (lastMin !== -1) { renderWatch(); renderTab(); } // refresh open/closed badges
     lastMin = m;
   }
 
@@ -191,16 +173,13 @@
     const text = `⚽ ${t("match.shareTitle")}\n${t("match.shareKick")}: ${fmtMin(kickoff)}\n\n${lines.join("\n")}\n\n${t("match.shareBy")} · ${CONFIG.SITE_URL}`;
     $("#sharePlan").href = "https://wa.me/?text=" + encodeURIComponent(text);
   }
-  function updateFeaturedLink() {
-    $("#featuredBtn").href = `https://wa.me/${CONFIG.BUSINESS_WHATSAPP}?text=${encodeURIComponent(t("biz.msg"))}`;
-  }
 
   /* ---------- converter ---------- */
   function updateConverter() {
     const raw = Number($("#tshAmount").value.replace(/[^\d]/g, "")) || 0;
     const fmt = (v, cur) => new Intl.NumberFormat("en-US", { style: "currency", currency: cur, maximumFractionDigits: 2 }).format(v);
-    $("#outUSD").textContent = fmt(raw / RATES.USD, "USD");
-    $("#outEUR").textContent = fmt(raw / RATES.EUR, "EUR");
+    $("#outUSD").textContent = "≈ " + fmt(raw / RATES.USD, "USD");
+    $("#outEUR").textContent = "≈ " + fmt(raw / RATES.EUR, "EUR");
   }
 
   /* ---------- speech ---------- */
@@ -224,17 +203,7 @@
     } catch (e) { btn.hidden = true; }
   }
 
-  /* ---------- toast ---------- */
-  let toastTimer;
-  function toast(msg) {
-    const el = $("#toast");
-    el.textContent = msg;
-    el.classList.add("is-visible");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("is-visible"), 2600);
-  }
-
-  /* ---------- Ask KaribuFans (scripted demo) ---------- */
+  /* ---------- Ask KaribuFans (scripted answers) ---------- */
   let lastFocus = null;
   function addMsg(html, who) {
     const log = $("#aiLog"), el = document.createElement("div");
@@ -274,20 +243,19 @@
     } else if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
 
-  /* ---------- business phone mock ---------- */
+  /* ---------- business phone mock: a clearly labelled example, no real business ---------- */
   const MOCK = {
-    en: { tag: "Fresh pilau, every day", menu: "Today's menu", open: "Open today 11:00–23:00", wa: "Book on WhatsApp" },
-    fr: { tag: "Pilau frais, tous les jours", menu: "Menu du jour", open: "Ouvert aujourd'hui 11:00–23:00", wa: "Réserver sur WhatsApp" },
-    sw: { tag: "Pilau safi, kila siku", menu: "Menyu ya leo", open: "Wazi leo 11:00–23:00", wa: "Weka nafasi WhatsApp" },
-    ar: { tag: "بيلاو طازج كل يوم", menu: "قائمة اليوم", open: "مفتوح اليوم 11:00–23:00", wa: "احجز عبر واتساب" }
+    en: { tag: "Your tagline here", menu: "Menu & prices", open: "Opening hours", wa: "Book on WhatsApp" },
+    fr: { tag: "Votre slogan ici", menu: "Menu et prix", open: "Horaires d'ouverture", wa: "Réserver sur WhatsApp" },
+    sw: { tag: "Kauli mbiu yako hapa", menu: "Menyu na bei", open: "Saa za kufungua", wa: "Weka nafasi WhatsApp" },
+    ar: { tag: "شعارك هنا", menu: "القائمة والأسعار", open: "ساعات العمل", wa: "احجز عبر واتساب" }
   };
   let mockIdx = 0;
   function cycleMock() {
     const code = LANGS[mockIdx++ % LANGS.length], m = MOCK[code];
     const screen = $("#mockScreen");
     screen.dir = RTL.includes(code) ? "rtl" : "ltr";
-    screen.lang = code;
-    if (code === "ar") loadArabicFont();
+    screen.lang = code; // Arabic here uses the phone's built-in font (no extra download)
     $$(".mock__langs span").forEach((s) => s.classList.toggle("is-on", s.dataset.m === code));
     [["#mockTag", m.tag], ["#mockMenu", m.menu], ["#mockOpen", m.open], ["#mockWa", m.wa]].forEach(([sel, txt]) => {
       const el = $(sel);
@@ -338,11 +306,6 @@
       });
     });
 
-    $$("[data-filter]").forEach((inp) => inp.addEventListener("change", () => {
-      filters[inp.dataset.filter] = inp.checked;
-      inp.dataset.filter === "watch" ? renderWatch() : renderTab();
-    }));
-
     $$(".stepper [data-step]").forEach((b) => b.addEventListener("click", () => {
       kickoff = (kickoff + Number(b.dataset.step) + 1440) % 1440;
       updatePlanner(true);
@@ -355,10 +318,9 @@
     });
 
     document.addEventListener("click", (e) => {
-      const el = e.target.closest("[data-whatsapp], .speak, .phrase, [data-tsh], [data-topic], [data-ai-link], [data-open-ai]");
+      const el = e.target.closest(".speak, .phrase, [data-tsh], [data-topic], [data-ai-link], [data-open-ai]");
       if (!el) return;
-      if (el.matches("[data-whatsapp]")) toast(t("toast.whatsapp"));
-      else if (el.matches(".speak")) speak(el.dataset.speak, el);
+      if (el.matches(".speak")) speak(el.dataset.speak, el);
       else if (el.matches(".phrase")) el.setAttribute("aria-expanded", String(el.getAttribute("aria-expanded") !== "true"));
       else if (el.matches("[data-tsh]")) { $("#tshAmount").value = Number(el.dataset.tsh).toLocaleString("en-US"); updateConverter(); }
       else if (el.matches("[data-topic]")) answer(el.textContent, el.dataset.topic);
@@ -374,6 +336,9 @@
       input.value = "";
       answer(q);
     });
+
+    // every "Get listed / Get featured" button goes to the same WhatsApp chat
+    $$("[data-list-link]").forEach((a) => { a.href = listUrl(); });
 
     if (canSpeak) {
       pickVoice();
@@ -398,6 +363,17 @@
     $$("main section[id]").forEach((s) => io.observe(s));
   }
 
+  /* ---------- visitor counter (GoatCounter: no cookies, no personal data) ---------- */
+  function loadCounter() {
+    const code = CONFIG.GOATCOUNTER;
+    if (!code || !/\.github\.io$/.test(location.hostname)) return; // only count the live site
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", `https://${code}.goatcounter.com/count`);
+    document.body.appendChild(s);
+  }
+
   /* ---------- offline (GitHub Pages / localhost) ---------- */
   function registerSW() {
     if (!("serviceWorker" in navigator)) return;
@@ -414,5 +390,6 @@
   cycleMock();
   if (!REDUCED) setInterval(cycleMock, 3200);
   observe();
+  loadCounter();
   registerSW();
 })();
