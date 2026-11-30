@@ -12,10 +12,9 @@
    ========================================================= */
 
 const CONFIG = {
-  /* YOUR WhatsApp number: country code + number, digits only (e.g. 2557XXXXXXXX).
-     Used by every "Get listed free" and "Get featured" button.
-     The placeholder below is not a real number — replace it before launch. */
-  BUSINESS_WHATSAPP: "255000000000",
+  /* YOUR WhatsApp number: country code + number, digits only (no +, no spaces).
+     Used by every "Get listed free" and "Get featured" button. It is public on the site. */
+  BUSINESS_WHATSAPP: "48790285062",
   LISTING_MESSAGE: "Hi KaribuFans, I want my business listed",
   /* GoatCounter code (free, no cookies): sign up at goatcounter.com, then put your code here,
      e.g. "karibufans" for karibufans.goatcounter.com. Leave empty to turn counting off. */
@@ -773,10 +772,9 @@ const JINA = {
    --------------------------------------------------------- */
 const PHOTO_CREDITS = [
   { what: "Tanzanite Bridge", by: "Alex Levis", site: "Pexels", url: "https://www.pexels.com/photo/tanzanite-bridge-in-dar-es-salaam-tanzania-18218728/" },
-  { what: "Stadium",          by: "", site: "", url: "" },  // TODO: Pexels link (likely Alex Levis)
-  { what: "Zanzibar boat",    by: "", site: "", url: "" },  // TODO: source, or remove the photo
-  { what: "Pilau",            by: "", site: "", url: "" },  // TODO: photographer
-  { what: "Bajaji",           by: "", site: "", url: "" }   // TODO: photographer
+  { what: "Stadium",          by: "Alex Levis", site: "Pexels", url: "https://www.pexels.com/@droneafrica/" },
+  { what: "Pilau",            by: "KaribuFans", site: "",       url: "" },
+  { what: "Bajaji",           by: "KaribuFans", site: "",       url: "" }
 ];
 
 /* Swahili phrase cards: phrase + simple pronunciation guide.

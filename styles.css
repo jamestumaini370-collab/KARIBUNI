@@ -547,6 +547,20 @@ html[lang="ar"] .soon-badge { letter-spacing: 0; }
 .photo--teaser img { object-position: 30% 50%; }
 .teaser::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(6,43,68,.92) 0%, rgba(6,43,68,.55) 42%, rgba(6,43,68,0) 75%); }
 .teaser__text { position: relative; z-index: 2; padding: var(--s4) var(--s3); max-width: 640px; }
+/* Zanzibar card without a photo: turquoise sea, sun and a large kanga border pattern */
+.teaser--pattern {
+  background:
+    radial-gradient(circle at 82% 22%, var(--sun) 0 64px, rgba(255,194,26,.25) 65px 110px, transparent 111px),
+    repeating-linear-gradient(170deg, rgba(255,255,255,.07) 0 14px, transparent 14px 40px),
+    linear-gradient(160deg, #00A6B4 0%, #007480 45%, var(--ocean) 100%);
+}
+.teaser--pattern::after { content: ""; position: absolute; inset: auto 0 0 0; height: 32px; background: var(--pindo) 0 0 / 48px 32px repeat-x; z-index: 2; }
+.teaser--pattern::before { background: linear-gradient(0deg, rgba(6,43,68,.85) 0%, rgba(6,43,68,.2) 55%, transparent 80%); }
+.teaser--pattern .teaser__text { padding-bottom: calc(var(--s4) + 32px); }
+[dir="rtl"] .teaser--pattern { background:
+    radial-gradient(circle at 18% 22%, var(--sun) 0 64px, rgba(255,194,26,.25) 65px 110px, transparent 111px),
+    repeating-linear-gradient(190deg, rgba(255,255,255,.07) 0 14px, transparent 14px 40px),
+    linear-gradient(200deg, #00A6B4 0%, #007480 45%, var(--ocean) 100%); }
 .teaser h2 { font-size: clamp(2.6rem, 12vw, 6rem); }
 .teaser__body { margin-top: var(--s2); font-size: 1.05rem; color: #E6F0F5; }
 .ribbon {
@@ -557,7 +571,7 @@ html[lang="ar"] .soon-badge { letter-spacing: 0; }
 }
 [dir="rtl"] .ribbon { transform: rotate(-35deg); }
 html[lang="ar"] .ribbon { letter-spacing: 0; }
-@media (min-width: 768px) { .teaser { min-height: 560px; } .teaser__text { padding: var(--s6); } }
+@media (min-width: 768px) { .teaser { min-height: 560px; } .teaser__text { padding: var(--s6); } .teaser--pattern .teaser__text { padding-bottom: calc(var(--s6) + 32px); } }
 
 /* ---------- Good to know ---------- */
 .bento { display: grid; gap: var(--s2); }
