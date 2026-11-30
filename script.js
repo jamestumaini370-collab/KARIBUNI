@@ -13,7 +13,6 @@
   const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let lang = "en";
-  let activeTab = "eat";
   let kickoff = 20 * 60;
 
   /* ---------- helpers ---------- */
@@ -35,20 +34,15 @@
   if (/^2550+$/.test(CONFIG.BUSINESS_WHATSAPP)) console.warn("KaribuFans: set CONFIG.BUSINESS_WHATSAPP in data.js before launch.");
 
   /* ---------- "Coming soon" listing cards (no invented businesses) ---------- */
-  const CAT_ICON = { watch: "screen", eat: "bowl", stay: "bed", drivers: "bajaji" };
+  const CATS = { watch: "screen", eat: "bowl", sleep: "bed", ride: "bajaji" };
   function soonHTML(cat) {
     return `<article class="card card--soon">
-      <div class="card__top">${icon(CAT_ICON[cat])}<div><p class="soon-badge">${esc(t("soon.badge"))}</p><h3>${esc(t("soon.title"))}</h3></div></div>
+      <div class="card__top">${icon(CATS[cat])}<div><p class="soon-badge">${esc(t("soon.badge"))}</p><h3>${esc(t("soon.title"))}</h3></div></div>
       <p class="card__text">${esc(t("soon." + cat))}</p>
       <a class="btn btn--wa" href="${listUrl()}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>${esc(t("soon.btn"))}</span></a>
     </article>`;
   }
-  const renderWatch = () => { $("#watchList").innerHTML = soonHTML("watch"); };
-  function renderTab() {
-    const panel = $("#panel");
-    panel.innerHTML = soonHTML(activeTab);
-    panel.setAttribute("aria-labelledby", "tab-" + activeTab);
-  }
+  const renderListings = () => Object.keys(CATS).forEach((cat) => { $("#" + cat + "List").innerHTML = soonHTML(cat); });
   function renderTransport() {
     $("#transportList").innerHTML = TRANSPORT.map((m) => `<li>${icon(m.icon)}<div>
       <h4>${esc(t("match." + m.key))}</h4><p>${esc(t("match." + m.key + "Text"))}</p>
@@ -120,8 +114,8 @@
     setMeta("description", t("meta.desc"));
     $("#langSelect").value = lang;
 
-    renderTransport(); renderWatch(); renderTab(); renderPhrases(); renderPresets(); renderChips();
-    updatePlanner(false); tickCountdown();
+    renderTransport(); renderListings(); renderPhrases(); renderPresets(); renderChips();
+    updatePlanner(false); tickCountdown(); setMock(lang);
     if (save) store.set(STORAGE_KEY, lang);
   }
   function detectLang() {
@@ -250,13 +244,13 @@
     sw: { tag: "Kauli mbiu yako hapa", menu: "Menyu na bei", open: "Saa za kufungua", wa: "Weka nafasi WhatsApp" },
     ar: { tag: "شعارك هنا", menu: "القائمة والأسعار", open: "ساعات العمل", wa: "احجز عبر واتساب" }
   };
-  let mockIdx = 0;
-  function cycleMock() {
-    const code = LANGS[mockIdx++ % LANGS.length], m = MOCK[code];
+  // Shows the page language by default; the EN/FR/SW/AR chips preview the others. No auto-cycling.
+  function setMock(code) {
+    const m = MOCK[code] || MOCK.en;
     const screen = $("#mockScreen");
     screen.dir = RTL.includes(code) ? "rtl" : "ltr";
     screen.lang = code; // Arabic here uses the phone's built-in font (no extra download)
-    $$(".mock__langs span").forEach((s) => s.classList.toggle("is-on", s.dataset.m === code));
+    $$(".mock__langs button").forEach((b) => { const on = b.dataset.m === code; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
     [["#mockTag", m.tag], ["#mockMenu", m.menu], ["#mockOpen", m.open], ["#mockWa", m.wa]].forEach(([sel, txt]) => {
       const el = $(sel);
       el.textContent = txt;
@@ -288,23 +282,8 @@
       if (!$("#aiPanel").hidden) openAI(false);
     });
 
-    // tabs
-    const tabs = $$("[role='tab']");
-    const select = (btn, focus) => {
-      tabs.forEach((b) => { const on = b === btn; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
-      activeTab = btn.dataset.tab; renderTab();
-      if (focus) btn.focus();
-    };
-    tabs.forEach((b, i) => {
-      b.addEventListener("click", () => select(b));
-      b.addEventListener("keydown", (e) => {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        e.preventDefault();
-        let dir = e.key === "ArrowRight" ? 1 : -1;
-        if (document.documentElement.dir === "rtl") dir = -dir;
-        select(tabs[(i + dir + tabs.length) % tabs.length], true);
-      });
-    });
+    // business preview language chips
+    $$(".mock__langs button").forEach((b) => b.addEventListener("click", () => setMock(b.dataset.m)));
 
     $$(".stepper [data-step]").forEach((b) => b.addEventListener("click", () => {
       kickoff = (kickoff + Number(b.dataset.step) + 1440) % 1440;
@@ -356,11 +335,25 @@
       document.body.classList.toggle("has-dock", show);
     }, { threshold: 0 }).observe($(".hero"));
 
+    // Highlight the burger link and the section-bar pill for the section in the middle of the screen
     const links = $$("#navLinks a");
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) links.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === "#" + e.target.id));
-    }), { rootMargin: "-45% 0px -50% 0px" });
-    $$("main section[id]").forEach((s) => io.observe(s));
+    const pills = $$("#secnav .pill");
+    const track = $(".secnav__track");
+    const setActive = (id) => {
+      links.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === "#" + id));
+      pills.forEach((a) => {
+        const on = a.getAttribute("href") === "#" + id;
+        a.classList.toggle("is-active", on);
+        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        if (on && track.scrollWidth > track.clientWidth) { // keep the active pill visible in the bar
+          const r = a.getBoundingClientRect(), tr = track.getBoundingClientRect();
+          if (r.left < tr.left || r.right > tr.right) track.scrollBy({ left: r.left - tr.left - 16, behavior: REDUCED ? "auto" : "smooth" });
+        }
+      });
+    };
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); }),
+      { rootMargin: "-45% 0px -50% 0px" });
+    $$("main section[id], main > section").forEach((s) => io.observe(s));
   }
 
   /* ---------- photo credits (from data.js, confirmed sources only) ---------- */
@@ -398,8 +391,6 @@
   updateConverter();
   tick();
   setInterval(tick, 5000);
-  cycleMock();
-  if (!REDUCED) setInterval(cycleMock, 3200);
   observe();
   renderCredits();
   loadCounter();

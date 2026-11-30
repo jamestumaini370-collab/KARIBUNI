@@ -2,18 +2,24 @@
 """
 Make responsive web images for KaribuFans.
 
-Reads   images/originals/<name>.jpg
-Writes  images/<name>-480.webp|jpg, -960, -1600  (each kept under ~250 KB)
+Original photos are NOT kept in the repository. Keep them in a folder on your
+computer, named hero.jpg, watch.jpg, eat.jpg, transport.jpg (lower case).
 
-Usage (from the repo root):   python3 tools/make-images.py
+Reads   <your folder>/<name>.jpg
+Writes  images/<name>-480.webp|jpg, -720, -960, -1600  (each kept under ~250 KB)
+
+Usage (from the repo root):   python3 tools/make-images.py ~/Pictures/karibufans
 Needs Pillow:                 pip install Pillow
-Add a new photo by dropping it in images/originals/ and running this again.
+Only the photos in that folder are (re)made; other images are left alone.
 """
+import sys
 from pathlib import Path
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "images" / "originals"
+if len(sys.argv) < 2:
+    sys.exit("Usage: python3 tools/make-images.py <folder with original photos>")
+SRC = Path(sys.argv[1]).expanduser()
 OUT = ROOT / "images"
 WIDTHS = [480, 720, 960, 1600]
 # Photos used full-width in sections (hero, banners, teaser). Others only get gallery crops.

@@ -16,8 +16,7 @@ no build step. Works offline after the first visit.
 | `script.js` | Language switcher, planner, WhatsApp share, open-now, speech, converter, assistant |
 | `data.js` | **Edit me** — all text in 4 languages, listings, prices, your WhatsApp number |
 | `sw.js` | Offline support (bump `VERSION` after every change) |
-| `images/` | Responsive photos (WebP + JPG, 480/720/960/1600 px). Originals in `images/originals/` |
-| `media/originals/` | The uploaded hero video (`dar-video.mp4`), kept for later — not used on the site |
+| `images/` | Web-ready photos (WebP + JPG). Full-size originals are kept off the repo (see below) |
 | `icons/`, `favicon.svg`, `manifest.webmanifest` | App icons for home-screen install |
 | `og-image.jpg` | 1200×630 share image for WhatsApp / social previews |
 | `tools/make-images.py` | Regenerates the photo sizes |
@@ -30,8 +29,12 @@ no build step. Works offline after the first visit.
   `canonical`, `hreflang`, `og:url`, `og:image` and `twitter:image` URLs at the top of `index.html`.
 - **Listings:** `data.js` → `LISTINGS` (watch / eat / stay / drivers).
 - **Any text:** `data.js` → `I18N.en`, `I18N.fr`, `I18N.sw`, `I18N.ar` (same key in each).
-- **New or replaced photo:** put the JPG in `images/originals/` (lower-case name, e.g. `eat.jpg`),
-  then run `pip install Pillow` and `python3 tools/make-images.py`.
+- **New or replaced photo:** keep full-size originals in a folder on your computer (lower-case
+  names: `hero.jpg`, `watch.jpg`, `eat.jpg`, `transport.jpg`), then run `pip install Pillow` and
+  `python3 tools/make-images.py <that folder>`. Commit only the files it writes into `images/`.
+  Originals are git-ignored so they never end up public.
+- **Photo credits:** `data.js` → `PHOTO_CREDITS`.
+- **Visitor counter:** `data.js` → `CONFIG.GOATCOUNTER` (your goatcounter.com code; empty = off).
 - After any change, bump `VERSION` in `sw.js` so returning visitors get the update.
 
 ## Preview locally

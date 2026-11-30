@@ -73,10 +73,6 @@
     <symbol id="i-cash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></g></symbol>
     <symbol id="i-sim" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2z"/><rect x="8" y="11" width="8" height="7" rx="1"/></g></symbol>
     <symbol id="i-ferry" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l2 4h14l2-4H3zM6 15V9h12v6M9 9V5h6v4"/><path d="M2 22c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></g></symbol>
-    <!-- Kanga central motif (mji): cashew -->
-    <symbol id="m-cashew" viewBox="0 0 100 100"><path d="M62 10c20 6 30 28 22 50-8 22-32 34-50 26C18 79 12 62 22 52c8-8 20-4 22 5 2 8-6 12-10 8 8 0 10-12 0-14-12-2-20 12-14 24 8 14 30 14 42 0 14-16 12-42-6-56z" fill="currentColor"/></symbol>
-    <!-- Kanga central motif: coconut palm -->
-    <symbol id="m-palm" viewBox="0 0 100 100"><g fill="currentColor"><path d="M48 96c2-22 4-40 10-58l4 1c-5 18-7 36-8 57z"/><path d="M60 38C48 20 26 18 10 28c18-4 34 0 48 14z"/><path d="M60 38C64 18 82 8 96 12 80 16 70 26 62 42z"/><path d="M60 38c18-6 32 4 36 18-10-10-22-14-36-14z"/><path d="M60 38C44 36 30 46 26 60c10-10 20-16 34-18z"/><circle cx="58" cy="44" r="4"/><circle cx="64" cy="46" r="4"/></g></symbol>
   </svg>
 
   <!-- 1. NAV -->
@@ -96,10 +92,8 @@
         <span class="logo__word">Karibu<b>Fans</b></span>
       </a>
 
-      <nav class="nav__links" id="navLinks" aria-label="Sections">
-        <a href="#matchday" data-i18n="nav.matchday">Matchday</a>
-        <a href="#watch" data-i18n="nav.watch">Watch</a>
-        <a href="#eat" data-i18n="nav.eat">Eat &amp; stay</a>
+      <nav class="nav__links" id="navLinks" aria-label="More">
+        <a href="#matchday" data-i18n="nav.matchday">Matchday planner</a>
         <a href="#swahili" data-i18n="nav.swahili">Swahili</a>
         <a href="#info" data-i18n="nav.info">Good to know</a>
         <a href="#business" data-i18n="nav.business">Businesses</a>
@@ -124,6 +118,14 @@
         </button>
       </div>
     </div>
+    <nav class="secnav" id="secnav" aria-label="Watch, eat, sleep, ride" data-i18n-aria="nav.sections">
+      <div class="secnav__track wrap">
+        <a class="pill" href="#watch"><span class="pill__emoji" aria-hidden="true">📺</span><span data-i18n="nav.watch">Watch</span></a>
+        <a class="pill" href="#eat"><span class="pill__emoji" aria-hidden="true">🍛</span><span data-i18n="nav.eat">Eat</span></a>
+        <a class="pill" href="#sleep"><span class="pill__emoji" aria-hidden="true">🛏️</span><span data-i18n="nav.sleep">Sleep</span></a>
+        <a class="pill" href="#ride"><span class="pill__emoji" aria-hidden="true">🛺</span><span data-i18n="nav.ride">Ride</span></a>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
@@ -186,14 +188,12 @@
     <section class="section" id="matchday" aria-labelledby="matchTitle">
       <div class="wrap">
         <header class="head reveal">
-          <svg class="head__motif" aria-hidden="true"><use href="#m-cashew"/></svg>
           <p class="kicker" data-i18n="match.kicker">Matchday planner</p>
           <h2 id="matchTitle" data-i18n="match.title">Benjamin Mkapa Stadium</h2>
           <p class="head__intro" data-i18n="match.intro">Going to a match at Benjamin Mkapa Stadium? Set your kick-off time and we count back from the whistle. Times are suggestions only.</p>
-          <p class="jina"><span class="jina__sw" lang="sw" data-jina="match">Mwenda pole hajikwai</span><span class="jina__tr" data-i18n="jina.match">Whoever goes slowly does not stumble.</span></p>
         </header>
 
-        <div class="match">
+        <div class="match match--single">
           <div class="planner reveal">
             <div class="planner__bar">
               <div>
@@ -231,23 +231,6 @@
             </a>
           </div>
 
-          <aside class="transport reveal">
-            <figure class="photo photo--transport">
-              <picture>
-                <source type="image/webp" srcset="images/transport-480.webp 480w, images/transport-720.webp 720w" sizes="(min-width: 1000px) 420px, 100vw">
-                <img src="images/transport-720.jpg" srcset="images/transport-480.jpg 480w, images/transport-720.jpg 720w" sizes="(min-width: 1000px) 420px, 100vw"
-                     width="720" height="972" loading="lazy" decoding="async"
-                     alt="A green bajaji, a three-wheeled taxi, parked on a street" data-i18n-alt="match.photoAlt">
-              </picture>
-            </figure>
-            <div class="transport__card">
-              <div class="transport__head">
-                <h3 data-i18n="match.transport">Getting there</h3>
-              </div>
-              <ul class="transport__list" id="transportList"></ul>
-              <p class="fineprint" data-i18n="price.note">Approximate prices only — always check locally.</p>
-            </div>
-          </aside>
         </div>
       </div>
     </section>
@@ -265,9 +248,8 @@
             </picture>
           </figure>
           <div class="banner__text">
-            <p class="kicker kicker--light" data-i18n="watch.kicker">Tonight</p>
-            <h2 id="watchTitle" data-i18n="watch.title">Where to watch</h2>
-            <p class="jina jina--light"><span class="jina__sw" lang="sw" data-jina="watch">Kidole kimoja hakivunji chawa</span><span class="jina__tr" data-i18n="jina.watch">One finger cannot crush a louse — we're stronger together.</span></p>
+            <p class="kicker kicker--light" data-i18n="watch.kicker">Match nights</p>
+            <h2 id="watchTitle" data-i18n="watch.title">Watch</h2>
           </div>
         </div>
         <div class="toolbar">
@@ -277,41 +259,78 @@
       </div>
     </section>
 
-    <!-- 6. EAT, STAY & DRIVERS -->
+    <!-- 6. EAT -->
     <section class="section" id="eat" aria-labelledby="eatTitle">
       <div class="wrap">
-        <div class="banner banner--eat reveal">
-          <figure class="photo photo--banner">
+        <div class="feature reveal">
+          <div class="feature__text">
+            <header>
+              <p class="kicker" data-i18n="eat.kicker">Local food</p>
+              <h2 id="eatTitle" data-i18n="eat.title">Eat</h2>
+              <p class="head__intro" data-i18n="eat.intro">Pilau, chips mayai, grilled fish — real restaurants are being added now.</p>
+            </header>
+            <div class="cards cards--stack" id="eatList"></div>
+          </div>
+          <!-- Small photo (387x516): shown at most at its real size, never stretched -->
+          <figure class="feature__photo">
             <picture>
-              <source type="image/webp" srcset="images/eat-387.webp 387w" sizes="(min-width: 1200px) 1136px, 100vw">
-              <img src="images/eat-387.jpg" srcset="images/eat-387.jpg 387w" sizes="(min-width: 1200px) 1136px, 100vw"
-                   width="387" height="516" loading="lazy" decoding="async"
+              <source type="image/webp" srcset="images/eat-387.webp 387w" sizes="(min-width: 768px) 340px, calc(100vw - 32px)">
+              <img src="images/eat-387.jpg" width="387" height="516" loading="lazy" decoding="async"
                    alt="A plate of pilau rice with beef and fresh kachumbari salad" data-i18n-alt="eat.photoAlt">
             </picture>
           </figure>
-          <div class="banner__text">
-            <p class="kicker kicker--light" data-i18n="eat.kicker">Eat, stay &amp; drivers</p>
-            <h2 id="eatTitle" data-i18n="eat.title">Eat, sleep, ride</h2>
-            <p class="jina jina--light"><span class="jina__sw" lang="sw" data-jina="eat">Kizuri chajiuza, kibaya chajitembeza</span><span class="jina__tr" data-i18n="jina.eat">Good things sell themselves.</span></p>
-          </div>
         </div>
-        <div class="toolbar">
-          <div class="tabs" role="tablist" aria-label="Eat, stay, drivers">
-            <button type="button" role="tab" id="tab-eat" aria-controls="panel" aria-selected="true" data-tab="eat" data-i18n="eat.tabEat">Eat</button>
-            <button type="button" role="tab" id="tab-stay" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="stay" data-i18n="eat.tabStay">Stay</button>
-            <button type="button" role="tab" id="tab-drivers" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="drivers" data-i18n="eat.tabDrivers">Drivers</button>
-          </div>
-        </div>
-        <div class="cards" id="panel" role="tabpanel" aria-labelledby="tab-eat"></div>
       </div>
     </section>
 
-    <!-- 7. SWAHILI -->
+    <!-- 7. SLEEP -->
+    <section class="section section--tint" id="sleep" aria-labelledby="sleepTitle">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="kicker" data-i18n="sleep.kicker">Places to stay</p>
+          <h2 id="sleepTitle" data-i18n="sleep.title">Sleep</h2>
+          <p class="head__intro" data-i18n="sleep.intro">Hotels, guesthouses and apartments — real places are being added now.</p>
+        </header>
+        <div class="cards" id="sleepList"></div>
+      </div>
+    </section>
+
+    <!-- 8. RIDE -->
+    <section class="section" id="ride" aria-labelledby="rideTitle">
+      <div class="wrap">
+        <header class="head reveal">
+          <p class="kicker" data-i18n="ride.kicker">Getting around</p>
+          <h2 id="rideTitle" data-i18n="ride.title">Ride</h2>
+          <p class="head__intro" data-i18n="ride.intro">Bajaji, taxi or daladala — approximate fares and tips. Local drivers are being added now.</p>
+        </header>
+        <div class="ride">
+          <aside class="transport reveal">
+            <figure class="photo photo--transport">
+              <picture>
+                <source type="image/webp" srcset="images/transport-480.webp 480w, images/transport-720.webp 720w" sizes="(min-width: 1000px) 460px, 100vw">
+                <img src="images/transport-720.jpg" srcset="images/transport-480.jpg 480w, images/transport-720.jpg 720w" sizes="(min-width: 1000px) 460px, 100vw"
+                     width="720" height="972" loading="lazy" decoding="async"
+                     alt="A green bajaji, a three-wheeled taxi, parked on a street" data-i18n-alt="ride.photoAlt">
+              </picture>
+            </figure>
+            <div class="transport__card">
+              <div class="transport__head">
+                <h3 data-i18n="ride.transport">Getting there</h3>
+              </div>
+              <ul class="transport__list" id="transportList"></ul>
+              <p class="fineprint" data-i18n="price.note">Approximate prices only — always check locally.</p>
+            </div>
+          </aside>
+          <div class="cards cards--stack" id="rideList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SWAHILI -->
     <section class="section section--ocean" id="swahili" aria-labelledby="swTitle">
       <div class="pindo" aria-hidden="true"></div>
       <div class="wrap section__pad">
         <header class="head head--light reveal">
-          <svg class="head__motif" aria-hidden="true"><use href="#m-palm"/></svg>
           <p class="kicker kicker--sun" data-i18n="sw.kicker">Jifunze · Learn</p>
           <h2 id="swTitle" data-i18n="sw.title">Swahili for match day</h2>
           <p class="head__intro" data-i18n="sw.intro">Tap a card for a tip. Press the speaker to hear it.</p>
@@ -322,7 +341,7 @@
       <div class="pindo" aria-hidden="true"></div>
     </section>
 
-    <!-- 8. ZANZIBAR TEASER -->
+    <!-- 10. ZANZIBAR TEASER -->
     <section class="section" id="zanzibar" aria-labelledby="zanTitle">
       <div class="wrap">
         <article class="teaser teaser--pattern reveal">
@@ -331,20 +350,17 @@
             <p class="kicker kicker--light" data-i18n="zan.kicker">Coming soon</p>
             <h2 id="zanTitle" data-i18n="zan.title">Zanzibar</h2>
             <p class="teaser__body" data-i18n="zan.text">Spice island, Stone Town and turquoise water, a ferry ride from Dar. Our Zanzibar and Arusha guides are coming soon.</p>
-            <p class="jina jina--light"><span class="jina__sw" lang="sw" data-jina="zan">Polepole ndio mwendo</span><span class="jina__tr" data-i18n="jina.zan">Slowly is the way to go.</span></p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 9. GOOD TO KNOW -->
+    <!-- 11. GOOD TO KNOW -->
     <section class="section section--tint" id="info" aria-labelledby="infoTitle">
       <div class="wrap">
         <header class="head reveal">
-          <svg class="head__motif" aria-hidden="true"><use href="#m-cashew"/></svg>
           <p class="kicker" data-i18n="info.kicker">Practical</p>
           <h2 id="infoTitle" data-i18n="info.title">Good to know</h2>
-          <p class="jina"><span class="jina__sw" lang="sw" data-jina="info">Asiyeuliza hanalo ajifunzalo</span><span class="jina__tr" data-i18n="jina.info">Whoever doesn't ask, learns nothing.</span></p>
         </header>
         <div class="bento">
           <article class="tile converter reveal">
@@ -388,7 +404,7 @@
       </div>
     </section>
 
-    <!-- 10. FOR BUSINESSES -->
+    <!-- 12. FOR BUSINESSES -->
     <section class="section" id="business" aria-labelledby="bizTitle">
       <span id="get-featured"></span>
       <div class="wrap">
@@ -414,10 +430,10 @@
 
           <div class="phone-wrap">
             <p class="phone-wrap__label"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="biz.preview">Example design · your business here</span></p>
-            <div class="phone" aria-hidden="true">
+            <div class="phone">
               <div class="phone__notch"></div>
               <div class="phone__screen" id="mockScreen">
-                <div class="mock__langs" dir="ltr"><span data-m="en">EN</span><span data-m="fr">FR</span><span data-m="sw">SW</span><span data-m="ar">AR</span></div>
+                <div class="mock__langs" dir="ltr" role="group" aria-label="Preview language"><button type="button" data-m="en" aria-pressed="true">EN</button><button type="button" data-m="fr" aria-pressed="false">FR</button><button type="button" data-m="sw" aria-pressed="false">SW</button><button type="button" data-m="ar" aria-pressed="false">AR</button></div>
                 <div class="mock__hero">
                   <strong>Your Business</strong>
                   <em id="mockTag">Your tagline here</em>
@@ -439,7 +455,7 @@
     </section>
   </main>
 
-  <!-- 11. FOOTER -->
+  <!-- 13. FOOTER -->
   <footer class="footer">
     <div class="pindo" aria-hidden="true"></div>
     <div class="wrap footer__inner">
@@ -462,7 +478,6 @@
   <!-- Sticky phone bar (appears after the hero) -->
   <div class="dock" id="dock">
     <a class="btn btn--sun dock__plan" href="#matchday"><span data-i18n="sticky.plan">Plan my matchday</span><svg class="flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <button type="button" class="btn-icon dock__ask" data-open-ai aria-haspopup="dialog" data-i18n-aria="ai.open" aria-label="Ask KaribuFans"><svg aria-hidden="true"><use href="#i-chat"/></svg></button>
   </div>
 
   <!-- Ask KaribuFans (quick scripted answers) -->

@@ -1,0 +1,6 @@
+# Original full-size photos and videos stay on your computer, not in the repository.
+# Make web sizes with: python3 tools/make-images.py <your photo folder>
+images/originals/
+media/
+*.mp4
+*.mov

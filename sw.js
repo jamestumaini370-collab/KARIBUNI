@@ -1,6 +1,6 @@
 /* KaribuFans offline support.
    Bump VERSION after editing any file so visitors get the update. */
-const VERSION = "karibufans-v9";
+const VERSION = "karibufans-v10";
 const CORE = [
   "./", "index.html", "styles.css", "script.js", "data.js",
   "favicon.svg", "manifest.webmanifest", "icons/icon-192.png"
@@ -23,8 +23,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  // Video is streamed with range requests: let the browser handle it (never cached, saves phone storage)
-  if (url.pathname.includes("/media/") || req.headers.has("range")) return;
+  if (req.headers.has("range")) return; // partial (streamed) requests: let the browser handle them
 
   // Photos and fonts: cache first (they rarely change, and save data on slow networks)
   const isImage = url.origin === location.origin && url.pathname.includes("/images/");
