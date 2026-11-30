@@ -99,7 +99,7 @@ const I18N = {
     "match.daladala": "Daladala",
     "match.daladalaText": "Shared minibus. Usually the cheapest option, and often busy.",
     "match.from": "approx.",
-    "match.photoAlt": "View from a motorbike taxi riding through Dar es Salaam",
+    "match.photoAlt": "A green bajaji, a three-wheeled taxi, parked on a street",
 
     "watch.kicker": "Tonight",
     "watch.title": "Where to watch",
@@ -112,7 +112,7 @@ const I18N = {
     "eat.tabEat": "Eat",
     "eat.tabStay": "Stay",
     "eat.tabDrivers": "Drivers",
-    "eat.photoAlt": "Dar es Salaam city centre and harbour on a sunny day",
+    "eat.photoAlt": "A plate of pilau rice with beef and fresh kachumbari salad",
 
 
 
@@ -281,7 +281,7 @@ const I18N = {
     "match.daladala": "Daladala",
     "match.daladalaText": "Minibus partagé. En général le moins cher, souvent bondé.",
     "match.from": "env.",
-    "match.photoAlt": "Vue depuis une moto-taxi qui roule dans Dar es Salaam",
+    "match.photoAlt": "Un bajaji vert, taxi à trois roues, garé dans une rue",
 
     "watch.kicker": "Ce soir",
     "watch.title": "Où regarder",
@@ -294,7 +294,7 @@ const I18N = {
     "eat.tabEat": "Manger",
     "eat.tabStay": "Dormir",
     "eat.tabDrivers": "Chauffeurs",
-    "eat.photoAlt": "Le centre-ville et le port de Dar es Salaam par une journée ensoleillée",
+    "eat.photoAlt": "Une assiette de pilau au bœuf avec une salade kachumbari fraîche",
 
 
 
@@ -463,7 +463,7 @@ const I18N = {
     "match.daladala": "Daladala",
     "match.daladalaText": "Basi dogo la pamoja. Kwa kawaida ni nafuu zaidi, na mara nyingi limejaa.",
     "match.from": "takriban",
-    "match.photoAlt": "Mwonekano kutoka kwenye bodaboda ikipita Dar es Salaam",
+    "match.photoAlt": "Bajaji ya kijani imeegeshwa barabarani",
 
     "watch.kicker": "Leo usiku",
     "watch.title": "Wapi kutazama",
@@ -476,7 +476,7 @@ const I18N = {
     "eat.tabEat": "Kula",
     "eat.tabStay": "Lala",
     "eat.tabDrivers": "Madereva",
-    "eat.photoAlt": "Katikati ya jiji la Dar es Salaam na bandari siku yenye jua",
+    "eat.photoAlt": "Sahani ya pilau ya nyama na kachumbari",
 
 
 
@@ -645,7 +645,7 @@ const I18N = {
     "match.daladala": "دالادالا",
     "match.daladalaText": "حافلة صغيرة مشتركة. غالبًا الأرخص، وغالبًا مزدحمة.",
     "match.from": "حوالي",
-    "match.photoAlt": "منظر من دراجة نارية أجرة تسير في دار السلام",
+    "match.photoAlt": "باجاجي أخضر، سيارة أجرة بثلاث عجلات، متوقف في شارع",
 
     "watch.kicker": "الليلة",
     "watch.title": "أين تشاهد",
@@ -658,7 +658,7 @@ const I18N = {
     "eat.tabEat": "طعام",
     "eat.tabStay": "إقامة",
     "eat.tabDrivers": "سائقون",
-    "eat.photoAlt": "وسط مدينة دار السلام والميناء في يوم مشمس",
+    "eat.photoAlt": "طبق بيلاو باللحم مع سلطة كاتشومباري طازجة",
 
 
 

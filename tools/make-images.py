@@ -97,9 +97,12 @@ def main():
             gallery_crops(name, im)
         if name not in SECTION_PHOTOS:   # photos not used in a section don't need the large sizes
             continue
-        for w in WIDTHS:
-            if w > im.width:
-                continue
+        # Never upscale. A photo smaller than every size gets one file at its own width
+        # (e.g. eat-387.*); update its srcset in index.html to match, and ideally use a bigger photo.
+        widths = [w for w in WIDTHS if w <= im.width] or [im.width]
+        if widths == [im.width] and im.width < WIDTHS[0]:
+            print(f"NOTE: {src.name} is only {im.width}px wide - it will look soft on big screens")
+        for w in widths:
             h = round(im.height * w / im.width)
             small = im.resize((w, h), Image.LANCZOS)
             for ext, fmt in (("webp", "WEBP"), ("jpg", "JPEG")):

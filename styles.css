@@ -407,7 +407,7 @@ html[lang="ar"] .countdown__label { letter-spacing: 0; font-size: .9rem; }
 
 .transport { display: grid; gap: 0; min-width: 0; border-radius: var(--r3); overflow: hidden; box-shadow: var(--shadow-2); background: var(--surface); border: 1px solid var(--line); }
 .photo--transport { aspect-ratio: 16 / 10; }
-.photo--transport img { object-position: 50% 62%; }
+.photo--transport img { object-position: 50% 55%; }
 @media (min-width: 1000px) { .photo--transport { aspect-ratio: 4 / 3; } }
 .transport__card { padding: var(--s3); }
 .transport__head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s1); margin-bottom: var(--s1); }
@@ -426,7 +426,17 @@ html[lang="ar"] .countdown__label { letter-spacing: 0; font-size: .9rem; }
 /* ---------- Photo banners ---------- */
 .banner { position: relative; border-radius: var(--r3); overflow: hidden; box-shadow: var(--shadow-3); color: var(--on-dark); margin-bottom: var(--s4); min-height: 320px; display: flex; align-items: flex-end; }
 .photo--banner { position: absolute; inset: 0; }
-.banner--eat .photo--banner img { object-position: 50% 30%; }
+.banner--eat .photo--banner img { object-position: 50% 50%; }
+/* The food photo is small (387px wide): on wider screens show it beside the text at about
+   its real size instead of stretching it full-width. Remove this block if you switch to a
+   photo at least 1600px wide. */
+@media (min-width: 768px) {
+  .banner--eat { display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: stretch; min-height: 380px;
+    background: radial-gradient(70% 90% at 0% 100%, rgba(0,166,180,.35), transparent 60%), linear-gradient(135deg, var(--ocean), var(--ocean-2)); }
+  .banner--eat::before { display: none; }
+  .banner--eat .photo--banner { position: relative; inset: auto; order: 2; }
+  .banner--eat .banner__text { order: 1; align-self: end; }
+}
 .banner::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(6,43,68,.94) 0%, rgba(6,43,68,.6) 45%, rgba(6,43,68,0) 85%); }
 .banner__text { position: relative; z-index: 2; padding: var(--s4) var(--s3) var(--s3); }
 .banner__text .jina { margin-top: var(--s2); }
