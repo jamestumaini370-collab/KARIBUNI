@@ -93,7 +93,8 @@ const I18N = {
     "match.daladala": "Daladala",
     "match.daladalaText": "Shared minibus. Usually the cheapest option, and often busy.",
     "match.from": "approx.",
-    "ride.photoAlt": "A green bajaji, a three-wheeled taxi, parked on a street",
+    "ride.photoAlt": "Purple DART rapid-transit buses on a palm-lined road, with the Dar es Salaam skyline at sunset",
+    "sleep.photoAlt": "Palm trees and a pool beside the ocean under a golden sky",
 
     "watch.kicker": "Match nights",
     "watch.title": "Watch",
@@ -103,7 +104,7 @@ const I18N = {
     "eat.kicker": "Local food",
     "eat.title": "Eat",
     "eat.intro": "Pilau, chips mayai, grilled fish — real restaurants are being added now.",
-    "eat.photoAlt": "A plate of pilau rice with beef and fresh kachumbari salad",
+    "eat.photoAlt": "Meat roasting on wooden stakes over an open fire",
 
 
 
@@ -276,7 +277,8 @@ const I18N = {
     "match.daladala": "Daladala",
     "match.daladalaText": "Minibus partagé. En général le moins cher, souvent bondé.",
     "match.from": "env.",
-    "ride.photoAlt": "Un bajaji vert, taxi à trois roues, garé dans une rue",
+    "ride.photoAlt": "Bus violets du réseau DART sur une route bordée de palmiers, avec les tours de Dar es Salaam au coucher du soleil",
+    "sleep.photoAlt": "Palmiers et piscine au bord de l'océan sous un ciel doré",
 
     "watch.kicker": "Soirs de match",
     "watch.title": "Regarder",
@@ -286,7 +288,7 @@ const I18N = {
     "eat.kicker": "Cuisine locale",
     "eat.title": "Manger",
     "eat.intro": "Pilau, chips mayai, poisson grillé — de vrais restaurants sont en cours d'ajout.",
-    "eat.photoAlt": "Une assiette de pilau au bœuf avec une salade kachumbari fraîche",
+    "eat.photoAlt": "Viande rôtie sur des piquets en bois au-dessus d'un feu de bois",
 
 
 
@@ -459,7 +461,8 @@ const I18N = {
     "match.daladala": "Daladala",
     "match.daladalaText": "Basi dogo la pamoja. Kwa kawaida ni nafuu zaidi, na mara nyingi limejaa.",
     "match.from": "takriban",
-    "ride.photoAlt": "Bajaji ya kijani imeegeshwa barabarani",
+    "ride.photoAlt": "Mabasi ya mwendokasi (DART) barabarani, na majengo marefu ya Dar es Salaam wakati wa machweo",
+    "sleep.photoAlt": "Minazi na bwawa la kuogelea kando ya bahari, anga la dhahabu",
 
     "watch.kicker": "Usiku wa mechi",
     "watch.title": "Tazama",
@@ -469,7 +472,7 @@ const I18N = {
     "eat.kicker": "Chakula cha hapa",
     "eat.title": "Kula",
     "eat.intro": "Pilau, chipsi mayai, samaki wa kuchoma — migahawa halisi inaongezwa sasa.",
-    "eat.photoAlt": "Sahani ya pilau ya nyama na kachumbari",
+    "eat.photoAlt": "Nyama ikichomwa kwenye vijiti juu ya moto",
 
 
 
@@ -642,7 +645,8 @@ const I18N = {
     "match.daladala": "دالادالا",
     "match.daladalaText": "حافلة صغيرة مشتركة. غالبًا الأرخص، وغالبًا مزدحمة.",
     "match.from": "حوالي",
-    "ride.photoAlt": "باجاجي أخضر، سيارة أجرة بثلاث عجلات، متوقف في شارع",
+    "ride.photoAlt": "حافلات النقل السريع البنفسجية في دار السلام مع أبراج المدينة عند الغروب",
+    "sleep.photoAlt": "أشجار نخيل ومسبح بجانب المحيط تحت سماء ذهبية",
 
     "watch.kicker": "ليالي المباريات",
     "watch.title": "شاهِد",
@@ -652,7 +656,7 @@ const I18N = {
     "eat.kicker": "أكل محلي",
     "eat.title": "كُل",
     "eat.intro": "بيلاو وتشيبس مايائي وسمك مشوي — تُضاف مطاعم حقيقية الآن.",
-    "eat.photoAlt": "طبق بيلاو باللحم مع سلطة كاتشومباري طازجة",
+    "eat.photoAlt": "لحم يُشوى على أعواد خشبية فوق نار مفتوحة",
 
 
 
@@ -772,8 +776,9 @@ const JINA = {
 const PHOTO_CREDITS = [
   { what: "Tanzanite Bridge", by: "Alex Levis", site: "Pexels", url: "https://www.pexels.com/photo/tanzanite-bridge-in-dar-es-salaam-tanzania-18218728/" },
   { what: "Stadium",          by: "Alex Levis", site: "Pexels", url: "https://www.pexels.com/@droneafrica/" },
-  { what: "Pilau",            by: "KaribuFans", site: "",       url: "" },
-  { what: "Bajaji",           by: "KaribuFans", site: "",       url: "" }
+  { what: "Fire-roasted meat", by: "Luis Vargas", site: "Pexels", url: "https://www.pexels.com/photo/36412255/" },
+  { what: "DART buses",       by: "",           site: "",       url: "" },  // add photographer name + link when confirmed
+  { what: "Palms and pool",   by: "",           site: "",       url: "" }   // add photographer name + link when confirmed
 ];
 
 /* Swahili phrase cards: phrase + simple pronunciation guide.

@@ -271,12 +271,12 @@
             </header>
             <div class="cards cards--stack" id="eatList"></div>
           </div>
-          <!-- Small photo (387x516): shown at most at its real size, never stretched -->
           <figure class="feature__photo">
             <picture>
-              <source type="image/webp" srcset="images/eat-387.webp 387w" sizes="(min-width: 768px) 340px, calc(100vw - 32px)">
-              <img src="images/eat-387.jpg" width="387" height="516" loading="lazy" decoding="async"
-                   alt="A plate of pilau rice with beef and fresh kachumbari salad" data-i18n-alt="eat.photoAlt">
+              <source type="image/webp" srcset="images/eat-480.webp 480w, images/eat-720.webp 720w, images/eat-960.webp 960w" sizes="(min-width: 768px) 340px, calc(100vw - 32px)">
+              <img src="images/eat-720.jpg" srcset="images/eat-480.jpg 480w, images/eat-720.jpg 720w, images/eat-960.jpg 960w" sizes="(min-width: 768px) 340px, calc(100vw - 32px)"
+                   width="720" height="1078" loading="lazy" decoding="async"
+                   alt="Meat roasting on wooden stakes over an open fire" data-i18n-alt="eat.photoAlt">
             </picture>
           </figure>
         </div>
@@ -286,12 +286,24 @@
     <!-- 7. SLEEP -->
     <section class="section section--tint" id="sleep" aria-labelledby="sleepTitle">
       <div class="wrap">
-        <header class="head reveal">
-          <p class="kicker" data-i18n="sleep.kicker">Places to stay</p>
-          <h2 id="sleepTitle" data-i18n="sleep.title">Sleep</h2>
-          <p class="head__intro" data-i18n="sleep.intro">Hotels, guesthouses and apartments — real places are being added now.</p>
-        </header>
-        <div class="cards" id="sleepList"></div>
+        <div class="feature feature--flip reveal">
+          <div class="feature__text">
+            <header>
+              <p class="kicker" data-i18n="sleep.kicker">Places to stay</p>
+              <h2 id="sleepTitle" data-i18n="sleep.title">Sleep</h2>
+              <p class="head__intro" data-i18n="sleep.intro">Hotels, guesthouses and apartments — real places are being added now.</p>
+            </header>
+            <div class="cards cards--stack" id="sleepList"></div>
+          </div>
+          <figure class="feature__photo">
+            <picture>
+              <source type="image/webp" srcset="images/sleep-480.webp 480w, images/sleep-720.webp 720w, images/sleep-960.webp 960w" sizes="(min-width: 768px) 340px, calc(100vw - 32px)">
+              <img src="images/sleep-720.jpg" srcset="images/sleep-480.jpg 480w, images/sleep-720.jpg 720w, images/sleep-960.jpg 960w" sizes="(min-width: 768px) 340px, calc(100vw - 32px)"
+                   width="720" height="1080" loading="lazy" decoding="async"
+                   alt="Palm trees and a pool beside the ocean under a golden sky" data-i18n-alt="sleep.photoAlt">
+            </picture>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -307,10 +319,10 @@
           <aside class="transport reveal">
             <figure class="photo photo--transport">
               <picture>
-                <source type="image/webp" srcset="images/transport-480.webp 480w, images/transport-720.webp 720w" sizes="(min-width: 1000px) 460px, 100vw">
-                <img src="images/transport-720.jpg" srcset="images/transport-480.jpg 480w, images/transport-720.jpg 720w" sizes="(min-width: 1000px) 460px, 100vw"
-                     width="720" height="972" loading="lazy" decoding="async"
-                     alt="A green bajaji, a three-wheeled taxi, parked on a street" data-i18n-alt="ride.photoAlt">
+                <source type="image/webp" srcset="images/transport-480.webp 480w, images/transport-720.webp 720w, images/transport-960.webp 960w" sizes="(min-width: 1000px) 460px, 100vw">
+                <img src="images/transport-720.jpg" srcset="images/transport-480.jpg 480w, images/transport-720.jpg 720w, images/transport-960.jpg 960w" sizes="(min-width: 1000px) 460px, 100vw"
+                     width="720" height="480" loading="lazy" decoding="async"
+                     alt="Purple DART rapid-transit buses on a palm-lined road, with the Dar es Salaam skyline at sunset" data-i18n-alt="ride.photoAlt">
               </picture>
             </figure>
             <div class="transport__card">
@@ -469,7 +481,7 @@
         <p class="footer__disclaimer" lang="en" dir="ltr">Unofficial fan guide. Not affiliated with CAF or the tournament organisers.</p>
         <p class="footer__translated" data-i18n="footer.disclaimer"></p>
         <p data-i18n="footer.privacy">We count visits anonymously with GoatCounter — no cookies, no personal data.</p>
-        <p class="footer__credits" id="credits" lang="en" dir="ltr">Photos: <a href="https://www.pexels.com/photo/tanzanite-bridge-in-dar-es-salaam-tanzania-18218728/" target="_blank" rel="noopener">Tanzanite Bridge — Alex Levis on Pexels</a> · <a href="https://www.pexels.com/@droneafrica/" target="_blank" rel="noopener">Stadium — Alex Levis on Pexels</a> · Pilau — KaribuFans · Bajaji — KaribuFans</p>
+        <p class="footer__credits" id="credits" lang="en" dir="ltr">Photos: <a href="https://www.pexels.com/photo/tanzanite-bridge-in-dar-es-salaam-tanzania-18218728/" target="_blank" rel="noopener">Tanzanite Bridge — Alex Levis on Pexels</a> · <a href="https://www.pexels.com/@droneafrica/" target="_blank" rel="noopener">Stadium — Alex Levis on Pexels</a> · <a href="https://www.pexels.com/photo/36412255/" target="_blank" rel="noopener">Fire-roasted meat — Luis Vargas on Pexels</a></p>
         <p class="footer__copy" dir="ltr">© 2026 KaribuFans</p>
       </div>
     </div>

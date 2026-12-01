@@ -3,7 +3,7 @@
 Make responsive web images for KaribuFans.
 
 Original photos are NOT kept in the repository. Keep them in a folder on your
-computer, named hero.jpg, watch.jpg, eat.jpg, transport.jpg (lower case).
+computer, named hero.jpg, watch.jpg, eat.jpg, sleep.jpg, transport.jpg (lower case).
 
 Reads   <your folder>/<name>.jpg
 Writes  images/<name>-480.webp|jpg, -720, -960, -1600  (each kept under ~250 KB)
@@ -23,7 +23,7 @@ SRC = Path(sys.argv[1]).expanduser()
 OUT = ROOT / "images"
 WIDTHS = [480, 720, 960, 1600]
 # Photos used full-width in sections (hero, banners, teaser). Others only get gallery crops.
-SECTION_PHOTOS = {"hero", "watch", "eat", "transport", "zanzibar"}
+SECTION_PHOTOS = {"hero", "watch", "eat", "sleep", "transport", "zanzibar"}
 MAX_BYTES = 250 * 1024
 
 
