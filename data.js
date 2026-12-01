@@ -103,7 +103,7 @@ const I18N = {
 
     "eat.kicker": "Local food",
     "eat.title": "Eat",
-    "eat.intro": "Pilau, chips mayai, grilled fish — real restaurants are being added now.",
+    "eat.intro": "Nyama choma, pilau, chips mayai, grilled fish — real restaurants are being added now.",
     "eat.photoAlt": "Meat roasting on wooden stakes over an open fire",
 
 
@@ -287,7 +287,7 @@ const I18N = {
 
     "eat.kicker": "Cuisine locale",
     "eat.title": "Manger",
-    "eat.intro": "Pilau, chips mayai, poisson grillé — de vrais restaurants sont en cours d'ajout.",
+    "eat.intro": "Nyama choma, pilau, chips mayai, poisson grillé — de vrais restaurants sont en cours d'ajout.",
     "eat.photoAlt": "Viande rôtie sur des piquets en bois au-dessus d'un feu de bois",
 
 
@@ -471,7 +471,7 @@ const I18N = {
 
     "eat.kicker": "Chakula cha hapa",
     "eat.title": "Kula",
-    "eat.intro": "Pilau, chipsi mayai, samaki wa kuchoma — migahawa halisi inaongezwa sasa.",
+    "eat.intro": "Nyama choma, pilau, chipsi mayai, samaki wa kuchoma — migahawa halisi inaongezwa sasa.",
     "eat.photoAlt": "Nyama ikichomwa kwenye vijiti juu ya moto",
 
 
@@ -655,7 +655,7 @@ const I18N = {
 
     "eat.kicker": "أكل محلي",
     "eat.title": "كُل",
-    "eat.intro": "بيلاو وتشيبس مايائي وسمك مشوي — تُضاف مطاعم حقيقية الآن.",
+    "eat.intro": "نياما تشوما (لحم مشوي) وبيلاو وتشيبس مايائي وسمك مشوي — تُضاف مطاعم حقيقية الآن.",
     "eat.photoAlt": "لحم يُشوى على أعواد خشبية فوق نار مفتوحة",
 
 
