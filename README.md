@@ -49,7 +49,7 @@ Open http://localhost:8000 (add `?lang=fr`, `?lang=sw` or `?lang=ar` to open a l
 
 1. Push to the `main` branch of this repository.
 2. Repository → **Settings → Pages** → *Deploy from a branch* → `main` / `(root)` → **Save**.
-3. After about a minute the site is live at `https://jamestumaini370-collab.github.io/KARIBUNI/`.
+3. After about a minute the site is live at `https://karibufans.com/`.
 
 ## Photo credits
 

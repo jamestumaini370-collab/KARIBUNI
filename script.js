@@ -379,7 +379,7 @@
   /* ---------- visitor counter (GoatCounter: no cookies, no personal data) ---------- */
   function loadCounter() {
     const code = CONFIG.GOATCOUNTER;
-    if (!code || !/\.github\.io$/.test(location.hostname)) return; // only count the live site
+    if (!code || !/(^|\.)karibufans\.com$|\.github\.io$/.test(location.hostname)) return; // only count the live site
     const s = document.createElement("script");
     s.async = true;
     s.src = "https://gc.zgo.at/count.js";

@@ -19,7 +19,7 @@ const CONFIG = {
   /* GoatCounter code (free, no cookies): sign up at goatcounter.com, then put your code here,
      e.g. "karibufans" for karibufans.goatcounter.com. Leave empty to turn counting off. */
   GOATCOUNTER: "karibufansguide",
-  SITE_URL: "https://jamestumaini370-collab.github.io/KARIBUNI/"
+  SITE_URL: "https://karibufans.com/"
 };
 
 const I18N = {
