@@ -801,7 +801,7 @@ html[lang="en"] .footer__translated { display: none; }
 #sleep .feature__photo img { filter: brightness(1.2) contrast(1.05) saturate(1.06); }
 /* --- maker card --- */
 .maker__card { display: flex; gap: var(--s3); align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r3); padding: var(--s3); box-shadow: var(--shadow-2); max-width: 720px; margin: 0 auto; }
-.maker__card img { width: 120px; height: 120px; border-radius: 50%; background: #FFC21A; flex: none; object-fit: cover; object-position: 50% 8%; }
+.maker__card img { width: 120px; height: 120px; border-radius: 50%; background: #FFC21A; flex: none; object-fit: cover; object-position: 50% 50%; }
 .maker__card h2 { margin: .1rem 0 .4rem; }
 .maker__card p { margin: 0; }
 .maker__links { margin-top: .6rem !important; font-weight: 700; }
