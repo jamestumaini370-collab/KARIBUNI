@@ -36,12 +36,17 @@
   /* ---------- "Coming soon" listing cards (no invented businesses) ---------- */
   const CATS = { watch: "screen", eat: "bowl", sleep: "bed", ride: "bajaji" };
   function soonHTML(cat) {
-    return `<article class="card card--soon">
-      <div class="card__top">${icon(CATS[cat])}<div><p class="soon-badge">${esc(t("soon.badge"))}</p><h3>${esc(t("soon.title"))}</h3></div></div>
-      <p class="card__text">${esc(t("soon." + cat))}</p>
-      <a class="btn btn--wa" href="${listUrl()}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>${esc(t("soon.btn"))}</span></a>
-    </article>`;
+    return `<p class="soon-line"><span class="soon-badge">${esc(t("soon.badge"))}</span><a href="#business">${esc(t("soon.btn"))} <span aria-hidden="true">→</span></a></p>`;
   }
+  /* Matchday plan: collapsed to the first steps on phones */
+  (function () {
+    const tl = document.getElementById("timeline"), btn = document.getElementById("planMore");
+    if (!tl || !btn) return;
+    const set = (open) => { tl.classList.toggle("timeline--collapsed", !open); btn.setAttribute("aria-expanded", open); btn.textContent = t(open ? "match.less" : "match.more"); };
+    set(false);
+    btn.addEventListener("click", () => set(tl.classList.contains("timeline--collapsed")));
+    document.addEventListener("karibu:lang", () => set(!tl.classList.contains("timeline--collapsed")));
+  })();
   const renderListings = () => Object.keys(CATS).forEach((cat) => { $("#" + cat + "List").innerHTML = soonHTML(cat); });
   function renderTransport() {
     $("#transportList").innerHTML = TRANSPORT.map((m) => `<li>${icon(m.icon)}<div>
@@ -116,6 +121,7 @@
 
     renderTransport(); renderListings(); renderPhrases(); renderPresets(); renderChips();
     updatePlanner(false); tickCountdown(); setMock(lang);
+    document.dispatchEvent(new Event("karibu:lang"));
     if (save) store.set(STORAGE_KEY, lang);
   }
   function detectLang() {
