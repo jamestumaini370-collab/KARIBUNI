@@ -74,9 +74,29 @@
             </span>
           </span>
         </button>
-        ${canSpeak ? `<button type="button" class="speak" data-speak="${esc(p.sw)}" aria-label="${esc(t("sw.listen"))}: ${esc(p.sw)}"><svg aria-hidden="true"><use href="#i-speaker"/></svg></button>` : ""}
+        ${(canSpeak || PHRASE_AUDIO[p.sw]) ? `<button type="button" class="speak" data-speak="${esc(p.sw)}" aria-label="${esc(t("sw.listen"))}: ${esc(p.sw)}"><svg aria-hidden="true"><use href="#i-speaker"/></svg></button>` : ""}
       </div>`;
     }).join("");
+  }
+  /* ---------- phrasebook: search + categories ---------- */
+  let pbCat = "greet";
+  const fold = (x) => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0652]/g, "").replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
+  const pbMeaning = (p) => p[lang === "sw" ? "en" : lang] || p.en;
+  function renderPhrasebook() {
+    const box = $("#pbList"); if (!box) return;
+    const q = fold($("#pbSearch").value);
+    $("#pbCats").innerHTML = PHRASEBOOK_CATS.map((c) =>
+      `<button type="button" role="tab" data-pbcat="${c}" aria-selected="${!q && c === pbCat}">${esc(t("pb.cat." + c))}</button>`).join("");
+    const hits = q ? PHRASEBOOK.filter((p) => [p.sw, p.en, p.fr, p.ar].some((x) => fold(x).includes(q)))
+                   : PHRASEBOOK.filter((p) => p.c === pbCat);
+    box.innerHTML = hits.length ? hits.map((p) => `<li class="pb-row">
+        <div><strong lang="sw">${esc(p.sw)}</strong><span class="pb-row__say">/${esc(p.say)}/</span><span class="pb-row__mean">${esc(pbMeaning(p))}</span></div>
+        ${canSpeak || PHRASE_AUDIO[p.sw] ? `<button type="button" class="speak speak--sm" data-speak="${esc(p.sw)}" aria-label="${esc(t("sw.listen"))}: ${esc(p.sw)}"><svg aria-hidden="true"><use href="#i-speaker"/></svg></button>` : ""}
+      </li>`).join("") : `<li class="pb-empty">${esc(t("pb.none"))}</li>`;
+    const raw = $("#pbSearch").value.trim(), g = $("#pbGoogle");
+    g.href = "https://translate.google.com/?sl=auto&tl=" + (lang === "sw" ? "en" : "sw") + "&op=translate" + (raw ? "&text=" + encodeURIComponent(raw) : "");
+    g.textContent = raw ? t("pb.google").replace("{q}", raw.slice(0, 40)) : t("pb.googleAny");
+    g.classList.toggle("is-strong", !!raw && !hits.length);
   }
   function renderPresets() {
     $("#convPresets").innerHTML = CONVERTER_PRESETS.map((p) =>
@@ -119,7 +139,7 @@
     setMeta("description", t("meta.desc"));
     $("#langSelect").value = lang;
 
-    renderTransport(); renderListings(); renderPhrases(); renderPresets(); renderChips();
+    renderTransport(); renderListings(); renderPhrases(); renderPhrasebook(); renderPresets(); renderChips();
     updatePlanner(false); tickCountdown(); setMock(lang);
     document.dispatchEvent(new Event("karibu:lang"));
     if (save) store.set(STORAGE_KEY, lang);
@@ -187,7 +207,23 @@
   function pickVoice() {
     try { swVoice = window.speechSynthesis.getVoices().find((v) => /^sw/i.test(v.lang)) || null; } catch (e) { swVoice = null; }
   }
+  let audioEl = null;
   function speak(text, btn) {
+    const file = (typeof PHRASE_AUDIO !== "undefined") && PHRASE_AUDIO[text];
+    if (file) {
+      try {
+        if (audioEl) audioEl.pause();
+        if (canSpeak) window.speechSynthesis.cancel();
+        audioEl = new Audio(file);
+        $$(".speak.is-speaking").forEach((b) => b.classList.remove("is-speaking"));
+        btn.classList.add("is-speaking");
+        const done = () => btn.classList.remove("is-speaking");
+        audioEl.onended = done; audioEl.onerror = done;
+        audioEl.play().catch(done);
+        return;
+      } catch (e) { /* fall back to the browser voice */ }
+    }
+    if (!canSpeak) return;
     try {
       const synth = window.speechSynthesis;
       synth.cancel();
@@ -303,15 +339,17 @@
     });
 
     document.addEventListener("click", (e) => {
-      const el = e.target.closest(".speak, .phrase, [data-tsh], [data-topic], [data-ai-link], [data-open-ai]");
+      const el = e.target.closest(".speak, .phrase, [data-pbcat], [data-tsh], [data-topic], [data-ai-link], [data-open-ai]");
       if (!el) return;
       if (el.matches(".speak")) speak(el.dataset.speak, el);
+      else if (el.matches("[data-pbcat]")) { pbCat = el.dataset.pbcat; $("#pbSearch").value = ""; renderPhrasebook(); }
       else if (el.matches(".phrase")) el.setAttribute("aria-expanded", String(el.getAttribute("aria-expanded") !== "true"));
       else if (el.matches("[data-tsh]")) { $("#tshAmount").value = Number(el.dataset.tsh).toLocaleString("en-US"); updateConverter(); }
       else if (el.matches("[data-topic]")) answer(el.textContent, el.dataset.topic);
       else if (el.matches("[data-ai-link]")) openAI(false);
       else if (el.matches("[data-open-ai]")) openAI(true);
     });
+    $("#pbSearch").addEventListener("input", renderPhrasebook);
     $("#aiClose").addEventListener("click", () => openAI(false));
     $("#aiBackdrop").addEventListener("click", () => openAI(false));
     $("#aiForm").addEventListener("submit", (e) => {
