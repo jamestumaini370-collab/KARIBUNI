@@ -847,3 +847,5 @@ html[lang="en"] .footer__translated { display: none; }
 .place-src a { color: var(--turq-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 1040px) { #watchList { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 680px) { #eatList, #sleepList { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+/* Five menu buttons on narrow phones: slightly smaller labels so they all fit */
+@media (max-width: 400px) { .pill { font-size: 12.5px; } }
