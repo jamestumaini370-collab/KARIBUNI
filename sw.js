@@ -1,6 +1,6 @@
 /* KaribuFans offline support.
    Bump VERSION after editing any file so visitors get the update. */
-const VERSION = "karibufans-v22";
+const VERSION = "karibufans-v23";
 const CORE = [
   "./", "index.html", "styles.css", "script.js", "data.js",
   "favicon.svg", "manifest.webmanifest", "icons/icon-192.png"

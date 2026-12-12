@@ -47,7 +47,10 @@
     btn.addEventListener("click", () => set(tl.classList.contains("timeline--collapsed")));
     document.addEventListener("karibu:lang", () => set(!tl.classList.contains("timeline--collapsed")));
   })();
-  const renderListings = () => Object.keys(CATS).forEach((cat) => { $("#" + cat + "List").innerHTML = soonHTML(cat); });
+  const renderListings = () => Object.keys(CATS).forEach((cat) => {
+    const list = (typeof VENUES !== "undefined" && VENUES[cat]) || [];
+    $("#" + cat + "List").innerHTML = list.length ? placeCards(list, "place.", CATS[cat], cat) + `<div class="place-foot">${placeFoot("soon." + cat)}</div>` : soonHTML(cat);
+  });
   function renderTransport() {
     $("#transportList").innerHTML = TRANSPORT.map((m) => `<li>${icon(m.icon)}<div>
       <h4>${esc(t("match." + m.key))}</h4><p>${esc(t("match." + m.key + "Text"))}</p>
@@ -82,23 +85,30 @@
   let pbCat = "greet";
   const fold = (x) => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0652]/g, "").replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
   const pbMeaning = (p) => p[lang === "sw" ? "en" : lang] || p.en;
-  function renderUnwind() {
-    const box = $("#unwindList"); if (!box || typeof SPAS === "undefined") return;
-    box.innerHTML = SPAS.map((p) => {
+  /* Real places (Watch / Eat / Sleep / Unwind): call + directions buttons, click-tracked in GoatCounter */
+  const ownerUrl = () => `https://wa.me/${CONFIG.BUSINESS_WHATSAPP}?text=${encodeURIComponent("Hello KaribuFans, my business is listed on karibufans.com. I would like to update or remove my listing: ")}`;
+  function placeCards(items, textPrefix, ico, cat) {
+    return items.map((p) => {
       const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " Dar es Salaam") + "&query_place_id=" + p.place;
       const hrs = p.hours ? `<span class="card__time"><svg aria-hidden="true"><use href="#i-clock"/></svg>${esc(p.hours)}</span>` : "";
       const closed = p.closed ? `<span class="card__note">${esc(t("unwind.closed." + p.closed))}</span>` : "";
-      return `<article class="card card--spa">
-        <div class="card__top">${icon("spa")}<div><h3>${esc(p.name)}</h3><p class="card__area">${esc(p.area)}</p></div></div>
+      return `<article class="card card--place">
+        <div class="card__top">${icon(ico)}<div><h3>${esc(p.name)}</h3><p class="card__area">${esc(p.area)}</p></div></div>
         ${hrs || closed ? `<div class="card__meta">${hrs}${closed}</div>` : ""}
-        <p class="card__text">${esc(t("unwind." + p.key))}</p>
+        <p class="card__text">${esc(t(textPrefix + p.key))}</p>
         <div class="card__actions">
-          <a class="btn btn--ghost" href="tel:${p.phone}" data-goatcounter-click="unwind-call-${p.key}"><svg aria-hidden="true"><use href="#i-phone"/></svg>${esc(t("unwind.call"))}</a>
-          <a class="btn btn--sun" href="${map}" target="_blank" rel="noopener" data-goatcounter-click="unwind-map-${p.key}"><svg aria-hidden="true"><use href="#i-pin"/></svg>${esc(t("unwind.map"))}</a>
+          <a class="btn btn--ghost" href="tel:${p.phone}" data-goatcounter-click="${cat}-call-${p.key}"><svg aria-hidden="true"><use href="#i-phone"/></svg>${esc(t("unwind.call"))}</a>
+          <a class="btn btn--sun" href="${map}" target="_blank" rel="noopener" data-goatcounter-click="${cat}-map-${p.key}"><svg aria-hidden="true"><use href="#i-pin"/></svg>${esc(t("unwind.map"))}</a>
         </div>
       </article>`;
     }).join("");
-    const own = $("#unwindOwner"); if (own) own.href = `https://wa.me/${CONFIG.BUSINESS_WHATSAPP}?text=${encodeURIComponent("Hello KaribuFans, I own a business listed in the Unwind section. I would like to update or remove my listing: ")}`;
+  }
+  const placeFoot = (inviteKey) => `<p class="fineprint place-src">${esc(t("unwind.src"))} <a href="${ownerUrl()}" target="_blank" rel="noopener">${esc(t("unwind.owner"))}</a></p>
+    <p class="soon-line"><a href="#business">${esc(t(inviteKey))} <span aria-hidden="true">→</span></a></p>`;
+  function renderUnwind() {
+    const box = $("#unwindList"); if (!box || typeof SPAS === "undefined") return;
+    box.innerHTML = placeCards(SPAS, "unwind.", "spa", "unwind");
+    const own = $("#unwindOwner"); if (own) own.href = ownerUrl();
     const soon = $("#unwindSoon"); if (soon) soon.innerHTML = `<p class="soon-line"><a href="#business">${esc(t("unwind.own"))} <span aria-hidden="true">→</span></a></p>`;
   }
   function renderPhrasebook() {

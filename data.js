@@ -98,12 +98,12 @@ const I18N = {
 
     "watch.kicker": "Match nights",
     "watch.title": "Watch",
-    "watch.intro": "Fan spots, restaurants and big screens — real venues are being added now.",
+    "watch.intro": "Sports bars and lounges that show the big games, from Masaki to Sinza.",
     "watch.photoAlt": "Aerial view of a football stadium in Dar es Salaam",
 
     "eat.kicker": "Local food",
     "eat.title": "Eat",
-    "eat.intro": "Nyama choma, pilau, chips mayai, grilled fish — real restaurants are being added now.",
+    "eat.intro": "From seafood on the ocean to cheap local plates of pilau and chapati.",
     "eat.photoAlt": "Meat roasting on wooden stakes over an open fire",
 
 
@@ -218,6 +218,18 @@ const I18N = {
     "unwind.own": "Own a spa or massage place? Get listed free",
     "unwind.src": "Info from public sources, last checked December 2026.",
     "unwind.owner": "Is this your business? Update or remove it",
+    "place.choma": "Live football on screen, grilled chicken, masala chips and pepper steak. Family-friendly, with a kids' play area.",
+    "place.legacy": "A favourite for watching matches, with great burgers and a pool. Across the Kigamboni bridge.",
+    "place.soccercity": "Big, lively local spot: nyama choma, an outdoor bar and a VIP lounge. Service can be slow on busy nights.",
+    "place.gentlemen": "Sports lounge with good food and a VIP area. The music is loud, so ask for the VIP side if you want to talk.",
+    "place.darfish": "Seafood and sushi right on the ocean, with a live band. Book ahead on busy nights.",
+    "place.waterfront": "Sunset seafood at the Slipway, with live music. On the pricier side.",
+    "place.ninos": "Local favourites at fair prices: biryani, pilau and big sharing platters.",
+    "place.uhuru": "Cheap and busy city-centre spot, known for its chapati, biryani and mandi. Open from 6am.",
+    "place.cbd": "Central hotel with a pool and a good restaurant with a view. Book airport transfers separately.",
+    "place.lantana": "Clean rooms, friendly staff and one of the better hotel restaurants in town.",
+    "place.sleepinn": "Mid-range and central, with breakfast included. Feels safe; for dinner you'll go out.",
+    "place.cradle": "Small boutique B&B with a rooftop restaurant and city views. The sign is hard to see from the street.",
     "match.more": "Show full plan",
     "match.less": "Show less",
     "maker.kicker": "Who's behind this",
@@ -230,7 +242,7 @@ const I18N = {
     "nav.sections": "Watch, eat, sleep, ride",
     "sleep.kicker": "Places to stay",
     "sleep.title": "Sleep",
-    "sleep.intro": "Hotels, guesthouses and apartments — real places are being added now.",
+    "sleep.intro": "Central hotels and B&Bs for different budgets.",
     "ride.kicker": "Getting around",
     "ride.title": "Ride",
     "ride.intro": "Bajaji, taxi or daladala — approximate fares and tips. Local drivers are being added now.",
@@ -314,12 +326,12 @@ const I18N = {
 
     "watch.kicker": "Soirs de match",
     "watch.title": "Regarder",
-    "watch.intro": "Lieux de fans, restaurants et grands écrans — de vrais lieux sont en cours d'ajout.",
+    "watch.intro": "Bars sportifs et lounges qui diffusent les grands matchs, de Masaki à Sinza.",
     "watch.photoAlt": "Vue aérienne d'un stade de football à Dar es Salaam",
 
     "eat.kicker": "Cuisine locale",
     "eat.title": "Manger",
-    "eat.intro": "Nyama choma, pilau, chips mayai, poisson grillé — de vrais restaurants sont en cours d'ajout.",
+    "eat.intro": "Des fruits de mer face à l'océan aux plats locaux bon marché de pilau et de chapati.",
     "eat.photoAlt": "Viande rôtie sur des piquets en bois au-dessus d'un feu de bois",
 
 
@@ -434,6 +446,18 @@ const I18N = {
     "unwind.own": "Vous avez un spa ou un salon de massage ? Inscription gratuite",
     "unwind.src": "Informations issues de sources publiques, vérifiées en décembre 2026.",
     "unwind.owner": "C'est votre établissement ? Modifiez ou retirez-le",
+    "place.choma": "Football en direct, poulet grillé, frites masala et steak au poivre. Familial, avec une aire de jeux pour enfants.",
+    "place.legacy": "Un des endroits préférés pour regarder les matchs, avec de bons burgers et une piscine. De l'autre côté du pont de Kigamboni.",
+    "place.soccercity": "Grand lieu local animé : nyama choma, bar en plein air et salon VIP. Le service peut être lent les soirs chargés.",
+    "place.gentlemen": "Lounge sportif avec bonne cuisine et espace VIP. La musique est forte : demandez le côté VIP pour discuter.",
+    "place.darfish": "Fruits de mer et sushis au bord de l'océan, avec un groupe live. Réservez les soirs chargés.",
+    "place.waterfront": "Fruits de mer au coucher du soleil au Slipway, avec musique live. Plutôt cher.",
+    "place.ninos": "Plats locaux à prix justes : biryani, pilau et grands plateaux à partager.",
+    "place.uhuru": "Adresse bon marché et animée du centre-ville, connue pour ses chapatis, biryanis et mandi. Ouvert dès 6h.",
+    "place.cbd": "Hôtel central avec piscine et bon restaurant avec vue. Réservez le transfert aéroport séparément.",
+    "place.lantana": "Chambres propres, personnel sympathique et l'un des meilleurs restaurants d'hôtel de la ville.",
+    "place.sleepinn": "Milieu de gamme et central, petit-déjeuner inclus. Sécurisé ; pour le dîner, il faut sortir.",
+    "place.cradle": "Petit B&B de charme avec restaurant sur le toit et vue sur la ville. L'enseigne est peu visible depuis la rue.",
     "match.more": "Voir le plan complet",
     "match.less": "Voir moins",
     "maker.kicker": "Qui est derrière",
@@ -446,7 +470,7 @@ const I18N = {
     "nav.sections": "Regarder, manger, dormir, trajets",
     "sleep.kicker": "Hébergement",
     "sleep.title": "Dormir",
-    "sleep.intro": "Hôtels, maisons d'hôtes et appartements — de vrais lieux sont en cours d'ajout.",
+    "sleep.intro": "Hôtels et B&B centraux pour tous les budgets.",
     "ride.kicker": "Transports",
     "ride.title": "Trajets",
     "ride.intro": "Bajaji, taxi ou daladala — prix indicatifs et conseils. Des chauffeurs locaux sont en cours d'ajout.",
@@ -530,12 +554,12 @@ const I18N = {
 
     "watch.kicker": "Usiku wa mechi",
     "watch.title": "Tazama",
-    "watch.intro": "Maeneo ya mashabiki, migahawa na skrini kubwa — maeneo halisi yanaongezwa sasa.",
+    "watch.intro": "Baa za michezo na lounge zinazoonyesha mechi kubwa, kutoka Masaki hadi Sinza.",
     "watch.photoAlt": "Mwonekano wa juu wa uwanja wa mpira Dar es Salaam",
 
     "eat.kicker": "Chakula cha hapa",
     "eat.title": "Kula",
-    "eat.intro": "Nyama choma, pilau, chipsi mayai, samaki wa kuchoma — migahawa halisi inaongezwa sasa.",
+    "eat.intro": "Kuanzia vyakula vya baharini ufukweni hadi sahani za bei nafuu za pilau na chapati.",
     "eat.photoAlt": "Nyama ikichomwa kwenye vijiti juu ya moto",
 
 
@@ -650,6 +674,18 @@ const I18N = {
     "unwind.own": "Una spa au sehemu ya masaji? Orodheshwa bure",
     "unwind.src": "Taarifa kutoka vyanzo vya umma, zimehakikiwa Desemba 2026.",
     "unwind.owner": "Je, hii ni biashara yako? Rekebisha au iondoe",
+    "place.choma": "Mpira mubashara, kuku wa kuchoma, chipsi masala na stake ya pilipili. Panafaa kwa familia, kuna sehemu ya watoto kucheza.",
+    "place.legacy": "Sehemu pendwa ya kuangalia mechi, burger nzuri na bwawa la kuogelea. Ng'ambo ya daraja la Kigamboni.",
+    "place.soccercity": "Sehemu kubwa ya kienyeji yenye shamrashamra: nyama choma, baa ya nje na VIP. Huduma inaweza kuchelewa siku za msongamano.",
+    "place.gentlemen": "Lounge ya michezo yenye chakula kizuri na sehemu ya VIP. Muziki uko juu, omba upande wa VIP kama mnataka kuongea.",
+    "place.darfish": "Vyakula vya baharini na sushi ufukweni, pamoja na bendi. Weka nafasi mapema siku za msongamano.",
+    "place.waterfront": "Vyakula vya baharini wakati wa machweo pale Slipway, na muziki. Bei iko juu kidogo.",
+    "place.ninos": "Vyakula pendwa vya kienyeji kwa bei nafuu: biriani, pilau na sahani kubwa za kushirikiana.",
+    "place.uhuru": "Sehemu ya bei nafuu yenye watu wengi katikati ya mji, maarufu kwa chapati, biriani na mandi. Inafunguliwa saa 12 asubuhi.",
+    "place.cbd": "Hoteli ya katikati ya mji yenye bwawa la kuogelea na mgahawa mzuri wenye mandhari. Panga usafiri wa uwanja wa ndege kando.",
+    "place.lantana": "Vyumba safi, wahudumu wakarimu na moja ya migahawa bora ya hoteli mjini.",
+    "place.sleepinn": "Hoteli ya bei ya kati, katikati ya mji, kifungua kinywa kimejumuishwa. Ni salama; chakula cha jioni utatoka nje.",
+    "place.cradle": "B&B ndogo ya kifahari yenye mgahawa juu ya paa na mandhari ya mji. Bango haionekani vizuri ukiwa barabarani.",
     "match.more": "Onyesha mpango wote",
     "match.less": "Punguza",
     "maker.kicker": "Aliyeuunda",
@@ -662,7 +698,7 @@ const I18N = {
     "nav.sections": "Tazama, kula, lala, safiri",
     "sleep.kicker": "Malazi",
     "sleep.title": "Lala",
-    "sleep.intro": "Hoteli, nyumba za wageni na apartment — maeneo halisi yanaongezwa sasa.",
+    "sleep.intro": "Hoteli na B&B za katikati ya mji kwa bajeti tofauti.",
     "ride.kicker": "Usafiri",
     "ride.title": "Safiri",
     "ride.intro": "Bajaji, teksi au daladala — bei za makadirio na vidokezo. Madereva wa hapa wanaongezwa sasa.",
@@ -746,12 +782,12 @@ const I18N = {
 
     "watch.kicker": "ليالي المباريات",
     "watch.title": "شاهِد",
-    "watch.intro": "أماكن للمشجعين ومطاعم وشاشات كبيرة — تُضاف أماكن حقيقية الآن.",
+    "watch.intro": "بارات وصالات رياضية تعرض المباريات الكبرى، من ماساكي إلى سينزا.",
     "watch.photoAlt": "منظر جوي لملعب كرة قدم في دار السلام",
 
     "eat.kicker": "أكل محلي",
     "eat.title": "كُل",
-    "eat.intro": "نياما تشوما (لحم مشوي) وبيلاو وتشيبس مايائي وسمك مشوي — تُضاف مطاعم حقيقية الآن.",
+    "eat.intro": "من المأكولات البحرية على المحيط إلى أطباق البيلاو والشباتي المحلية الرخيصة.",
     "eat.photoAlt": "لحم يُشوى على أعواد خشبية فوق نار مفتوحة",
 
 
@@ -866,6 +902,18 @@ const I18N = {
     "unwind.own": "لديك منتجع أو مركز تدليك؟ سجّل مجانًا",
     "unwind.src": "معلومات من مصادر عامة، آخر تحقق في ديسمبر 2026.",
     "unwind.owner": "هل هذا نشاطك التجاري؟ عدّل المعلومات أو احذفها",
+    "place.choma": "مباريات مباشرة، دجاج مشوي، بطاطس ماسالا وستيك بالفلفل. مناسب للعائلات مع منطقة لعب للأطفال.",
+    "place.legacy": "مكان مفضّل لمشاهدة المباريات، برغر ممتاز ومسبح. على الجانب الآخر من جسر كيغامبوني.",
+    "place.soccercity": "مكان محلي كبير وحيوي: نياما تشوما، بار في الهواء الطلق وصالة لكبار الزوار. قد تكون الخدمة بطيئة في الليالي المزدحمة.",
+    "place.gentlemen": "صالة رياضية بطعام جيد ومنطقة لكبار الزوار. الموسيقى صاخبة، فاطلب الجانب المخصص لكبار الزوار إن أردت الحديث.",
+    "place.darfish": "مأكولات بحرية وسوشي على المحيط مباشرة، مع فرقة موسيقية. احجز مسبقًا في الليالي المزدحمة.",
+    "place.waterfront": "مأكولات بحرية عند الغروب في سليبواي، مع موسيقى حية. الأسعار مرتفعة نسبيًا.",
+    "place.ninos": "أطباق محلية مفضلة بأسعار معقولة: برياني، بيلاو وأطباق كبيرة للمشاركة.",
+    "place.uhuru": "مطعم رخيص ومزدحم في وسط المدينة، معروف بالشباتي والبرياني والمندي. يفتح من السادسة صباحًا.",
+    "place.cbd": "فندق مركزي بمسبح ومطعم جيد بإطلالة. احجز النقل من المطار بشكل منفصل.",
+    "place.lantana": "غرف نظيفة، طاقم ودود، ومن أفضل مطاعم الفنادق في المدينة.",
+    "place.sleepinn": "فندق متوسط السعر في المركز مع إفطار. آمن، أما العشاء فخارج الفندق.",
+    "place.cradle": "نُزل صغير أنيق مع مطعم على السطح وإطلالة على المدينة. اللافتة صعبة الرؤية من الشارع.",
     "match.more": "اعرض الخطة كاملة",
     "match.less": "اعرض أقل",
     "maker.kicker": "من وراء هذا الدليل",
@@ -878,7 +926,7 @@ const I18N = {
     "nav.sections": "شاهِد، كُل، نَم، تنقّل",
     "sleep.kicker": "أماكن الإقامة",
     "sleep.title": "نَم",
-    "sleep.intro": "فنادق ودور ضيافة وشقق — تُضاف أماكن حقيقية الآن.",
+    "sleep.intro": "فنادق ونُزل في وسط المدينة لميزانيات مختلفة.",
     "ride.kicker": "التنقل",
     "ride.title": "تنقّل",
     "ride.intro": "باجاجي أو تاكسي أو دالادالا — أسعار تقريبية ونصائح. يُضاف سائقون محليون الآن.",
@@ -971,6 +1019,29 @@ const PHRASEBOOK_CATS = ["greet", "move", "food", "money", "ball", "help"];
 /* Recorded voice: Swahili text -> audio file. Plays instead of the robot voice when set.
    Example: "Karibu": "audio/karibu.m4a" */
 const PHRASE_AUDIO = {};
+
+/* WATCH / EAT / SLEEP — real places from public Google Maps info (not paid listings).
+   Text for each: I18N "place.<key>". Remove a place by deleting its line. */
+const VENUES = {
+  watch: [
+    { key: "choma", name: "Choma Hut", area: "Haile Selassie Rd, Masaki", hours: "11:30–23:30", closed: "tue", phone: "+255621967118", place: "ChIJN5yj6VZMXBgRhjs-F-8hSpw" },
+    { key: "legacy", name: "Legacy Sports Bar & Grill", area: "NAFCO Rd, Kigamboni", hours: "08:00–00:00", phone: "+255750200200", place: "ChIJN_hOKn3LXRgRcQyFaG35wCY" },
+    { key: "soccercity", name: "Soccer City Sinza", area: "Palestina Hospital Rd, Sinza", hours: "07:00–00:00", phone: "+255625567221", place: "ChIJtVjBp5BOXBgRX2604ht58MA" },
+    { key: "gentlemen", name: "Gentlemen Sports Lounge", area: "Shekilango Rd", phone: "+255766999949", place: "ChIJW28yv1ZPXBgRHw1-Lr8jLoQ" }
+  ],
+  eat: [
+    { key: "darfish", name: "Dar Fish Market", area: "Msasani Bay", hours: "11:00–23:00", phone: "+255677779999", place: "ChIJt9XA36xNXBgRNe65N3Ii6x8" },
+    { key: "waterfront", name: "The Waterfront", area: "The Slipway, Msasani", hours: "11:30–00:00", phone: "+255222600893", place: "ChIJiy22HK9NXBgRe7gPLesfacw" },
+    { key: "ninos", name: "Nino's Restaurant", area: "Uporoto St", hours: "11:00–23:30", phone: "+255758777117", place: "ChIJw4rQcwNNXBgR7udOt78TAfI" },
+    { key: "uhuru", name: "Uhuru Zahir Restaurant", area: "Mosque St, city centre", hours: "06:00–22:00", phone: "+255725330005", place: "ChIJr83pOwZLXBgRpssIiyCf-VM" }
+  ],
+  sleep: [
+    { key: "cbd", name: "CBD Hotel", area: "Nkrumah St, city centre", phone: "+255222110629", place: "ChIJA6dKbwBLXBgRTZBFIn-7pC8" },
+    { key: "lantana", name: "Hotel Lantana", area: "Kwaremi St", phone: "+255717188354", place: "ChIJnT7PYb1OXBgRxVlMQz2sAZQ" },
+    { key: "sleepinn", name: "Sleep Inn City Centre", area: "Jamhuri St, city centre", phone: "+255222127340", place: "ChIJ56n2uAhLXBgRsXEPX_LeoXc" },
+    { key: "cradle", name: "The Cradle", area: "Askari Monument, city centre", phone: "+255798304442", place: "ChIJOSmzIwBLXBgRaU0Tu9wtZFk" }
+  ]
+};
 
 /* UNWIND — spas & massage (public info from Google Maps; not paid listings).
    key -> text in I18N "unwind.<key>"; hours are shown as written. */
