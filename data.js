@@ -431,7 +431,7 @@ const I18N = {
     "soon.sleep": "Vous gérez un hôtel, une maison d'hôtes ou un appartement ? Inscription gratuite.",
     "soon.ride": "Vous conduisez un taxi, un bajaji ou un minibus ? Inscription gratuite.",
     "soon.btn": "Inscription gratuite",
-    "nav.unwind": "Se détendre",
+    "nav.unwind": "Détente",
     "unwind.kicker": "Spa et massage",
     "unwind.title": "Se détendre",
     "unwind.intro": "Les jambes lourdes après le match ? Ces spas bien notés sont à Masaki et Oysterbay.",
