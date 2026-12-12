@@ -98,6 +98,7 @@
         </div>
       </article>`;
     }).join("");
+    const own = $("#unwindOwner"); if (own) own.href = `https://wa.me/${CONFIG.BUSINESS_WHATSAPP}?text=${encodeURIComponent("Hello KaribuFans, I own a business listed in the Unwind section. I would like to update or remove my listing: ")}`;
     const soon = $("#unwindSoon"); if (soon) soon.innerHTML = `<p class="soon-line"><a href="#business">${esc(t("unwind.own"))} <span aria-hidden="true">→</span></a></p>`;
   }
   function renderPhrasebook() {
