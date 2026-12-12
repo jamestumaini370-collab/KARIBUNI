@@ -833,3 +833,11 @@ html[lang="en"] .footer__translated { display: none; }
 .pb-row strong { font-size: 1.02rem; }
 .speak--sm { width: 38px; height: 38px; }
 .speak--sm svg { width: 19px; height: 19px; }
+
+/* ---------- unwind (spa & massage) ---------- */
+.card__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+.card__actions .btn { width: 100%; min-height: 48px; padding: 10px 14px; font-size: .95rem; }
+.card__actions .btn svg { width: 18px; height: 18px; }
+@media (min-width: 1040px) { #unwindList { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 680px) and (max-width: 1039px) { #unwindList { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.unwind-tip { margin: var(--s3) 0 var(--s2); font-weight: 600; color: var(--text-2); }
