@@ -103,7 +103,7 @@
       </article>`;
     }).join("");
   }
-  const placeFoot = (inviteKey) => `<p class="fineprint place-src">${esc(t("unwind.src"))} <a href="${ownerUrl()}" target="_blank" rel="noopener">${esc(t("unwind.owner"))}</a></p>
+  const placeFoot = (inviteKey) => `<p class="fineprint place-src">${esc(t("unwind.src"))} <a href="${ownerUrl()}" target="_blank" rel="noopener">${esc(t("unwind.owner"))}</a> · <a href="mailto:${CONFIG.EMAIL}?subject=${encodeURIComponent("My business on KaribuFans")}" dir="ltr">${CONFIG.EMAIL}</a></p>
     <p class="soon-line"><a href="#business">${esc(t(inviteKey))} <span aria-hidden="true">→</span></a></p>`;
   function renderUnwind() {
     const box = $("#unwindList"); if (!box || typeof SPAS === "undefined") return;

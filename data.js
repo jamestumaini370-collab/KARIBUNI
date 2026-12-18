@@ -15,6 +15,8 @@ const CONFIG = {
   /* YOUR WhatsApp number: country code + number, digits only (no +, no spaces).
      Used by every "Get listed free" and "Get featured" button. It is public on the site. */
   BUSINESS_WHATSAPP: "48790285062",
+  /* Contact email shown on the site */
+  EMAIL: "james@karibufans.com",
   LISTING_MESSAGE: "Hi KaribuFans, I want my business listed",
   /* GoatCounter code (free, no cookies): sign up at goatcounter.com, then put your code here,
      e.g. "karibufans" for karibufans.goatcounter.com. Leave empty to turn counting off. */
@@ -169,6 +171,8 @@ const I18N = {
     "biz.p4": "Featured spot in this fan guide",
     "biz.cta": "Get featured",
     "biz.ctaNote": "Opens WhatsApp",
+    "biz.email": "Prefer email?",
+    "footer.contact": "Contact",
     "biz.preview": "Example design · your business here",
 
     "ai.open": "Ask KaribuFans",
@@ -397,6 +401,8 @@ const I18N = {
     "biz.p4": "Mise en avant dans ce guide",
     "biz.cta": "Être mis en avant",
     "biz.ctaNote": "Ouvre WhatsApp",
+    "biz.email": "Plutôt par e-mail ?",
+    "footer.contact": "Contact",
     "biz.preview": "Exemple de design · votre commerce ici",
 
     "ai.open": "Demander à KaribuFans",
@@ -625,6 +631,8 @@ const I18N = {
     "biz.p4": "Nafasi maalum kwenye mwongozo huu",
     "biz.cta": "Jitangaze",
     "biz.ctaNote": "Inafungua WhatsApp",
+    "biz.email": "Unapendelea barua pepe?",
+    "footer.contact": "Mawasiliano",
     "biz.preview": "Mfano wa muundo · biashara yako hapa",
 
     "ai.open": "Uliza KaribuFans",
@@ -853,6 +861,8 @@ const I18N = {
     "biz.p4": "مكان مميز في هذا الدليل",
     "biz.cta": "اظهر في الدليل",
     "biz.ctaNote": "يفتح واتساب",
+    "biz.email": "تفضّل البريد الإلكتروني؟",
+    "footer.contact": "تواصل معنا",
     "biz.preview": "تصميم توضيحي · نشاطك هنا",
 
     "ai.open": "اسأل KaribuFans",
