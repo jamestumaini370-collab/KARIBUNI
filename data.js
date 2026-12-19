@@ -14,7 +14,7 @@
 const CONFIG = {
   /* YOUR WhatsApp number: country code + number, digits only (no +, no spaces).
      Used by every "Get listed free" and "Get featured" button. It is public on the site. */
-  BUSINESS_WHATSAPP: "48790285062",
+  BUSINESS_WHATSAPP: "255634384282",
   /* Contact email shown on the site */
   EMAIL: "james@karibufans.com",
   LISTING_MESSAGE: "Hi KaribuFans, I want my business listed",
