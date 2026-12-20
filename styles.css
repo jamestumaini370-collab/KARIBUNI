@@ -855,3 +855,27 @@ html[lang="en"] .footer__translated { display: none; }
 .biz__mail{margin-top:14px;font-size:.95rem;opacity:.9}
 .biz__mail a,.footer__contact a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;display:inline-block}
 .footer__contact{margin-top:6px}
+
+/* Tours */
+.tours { display: grid; gap: var(--s3); }
+.tour { display: grid; border-radius: var(--r3); overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-2); min-width: 0; }
+@media (min-width: 820px) { .tour { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+.tour__main { padding: var(--s3); min-width: 0; }
+.tour__ok { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 var(--s1); padding: 4px 12px 4px 8px; border-radius: 99px; background: rgba(30,170,89,.12); color: #12804a; font-weight: 700; font-size: .85rem; }
+.tour__ok svg { width: 16px; height: 16px; }
+.tour__name { margin: 0; font-size: 1.5rem; }
+.tour__text { margin: var(--s2) 0; }
+.tour__h { margin: var(--s2) 0 var(--s1); font-size: .8rem; letter-spacing: .02em; color: var(--text-2); }
+.tour__also { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.tour__also li { padding: 6px 12px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); font-size: .9rem; }
+.tour__actions { flex-wrap: wrap; margin-top: var(--s3); }
+.tour__code { margin: var(--s2) 0 0; font-size: .85rem; color: var(--text-2); }
+.tour__route { background: var(--ocean); color: var(--on-dark); padding: var(--s3); min-width: 0; }
+.tour__h--light { color: var(--sun); margin-top: 0; }
+.tour__hours { display: flex; align-items: center; gap: 8px; margin: 0 0 var(--s2); opacity: .9; }
+.tour__hours svg { width: 18px; height: 18px; flex: none; }
+.route { list-style: none; margin: 0; padding: 0; position: relative; }
+.route::before { content: ""; position: absolute; inset-inline-start: 15px; top: 16px; bottom: 16px; width: 2px; background: repeating-linear-gradient(180deg, var(--sun) 0 6px, transparent 6px 12px); }
+.route li { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 0; font-weight: 600; }
+.route__n { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--sun); color: var(--ocean); font-weight: 800; position: relative; z-index: 1; }
+#toursFoot { margin-top: var(--s2); }

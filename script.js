@@ -111,6 +111,34 @@
     const own = $("#unwindOwner"); if (own) own.href = ownerUrl();
     const soon = $("#unwindSoon"); if (soon) soon.innerHTML = `<p class="soon-line"><a href="#business">${esc(t("unwind.own"))} <span aria-hidden="true">→</span></a></p>`;
   }
+  function renderTours() {
+    const box = $("#tourList"); if (!box || typeof TOURS === "undefined") return;
+    box.innerHTML = TOURS.map((p) => {
+      const msg = encodeURIComponent(`Hello ${p.name}, I found you on KaribuFans (code ${p.code}). I'd like to ask about a city tour in Dar es Salaam.`);
+      return `<article class="tour">
+        <div class="tour__main">
+          ${p.confirmed ? `<p class="tour__ok"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(t("tours.confirmed"))}</p>` : ""}
+          <h3 class="tour__name">${esc(p.name)}</h3>
+          <p class="card__area">${esc(p.area)}</p>
+          <p class="tour__text">${esc(t("tours." + p.key))}</p>
+          <h4 class="tour__h">${esc(t("tours.also"))}</h4>
+          <ul class="tour__also">${p.also.map((a) => `<li>${esc(t("tours.t." + a))}</li>`).join("")}</ul>
+          <div class="card__actions tour__actions">
+            <a class="btn btn--sun" href="https://wa.me/${p.wa}?text=${msg}" target="_blank" rel="noopener" data-goatcounter-click="tours-wa-${p.key}"><svg aria-hidden="true"><use href="#i-wa"/></svg>${esc(t("tours.wa"))}</a>
+            <a class="btn btn--ghost" href="tel:${p.phone}" data-goatcounter-click="tours-call-${p.key}"><svg aria-hidden="true"><use href="#i-phone"/></svg>${esc(t("unwind.call"))}</a>
+            <a class="btn btn--ghost" href="${p.web}" target="_blank" rel="noopener" data-goatcounter-click="tours-web-${p.key}">${esc(t("tours.site"))}</a>
+          </div>
+          <p class="tour__code">${esc(t("tours.code"))}</p>
+        </div>
+        <div class="tour__route">
+          <h4 class="tour__h tour__h--light">${esc(t("tours.route"))}</h4>
+          <p class="tour__hours"><svg aria-hidden="true"><use href="#i-clock"/></svg>${esc(t("tours.hours"))}</p>
+          <ol class="route">${p.stops.map((s, i) => `<li><span class="route__n">${i + 1}</span>${esc(t("tours.s." + s))}</li>`).join("")}</ol>
+        </div>
+      </article>`;
+    }).join("");
+    const f = $("#toursFoot"); if (f) f.innerHTML = placeFoot("tours.own");
+  }
   function renderPhrasebook() {
     const box = $("#pbList"); if (!box) return;
     const q = fold($("#pbSearch").value);
@@ -168,7 +196,7 @@
     setMeta("description", t("meta.desc"));
     $("#langSelect").value = lang;
 
-    renderTransport(); renderListings(); renderPhrases(); renderPhrasebook(); renderUnwind(); renderPresets(); renderChips();
+    renderTransport(); renderListings(); renderPhrases(); renderPhrasebook(); renderUnwind(); renderTours(); renderPresets(); renderChips();
     updatePlanner(false); tickCountdown(); setMock(lang);
     document.dispatchEvent(new Event("karibu:lang"));
     if (save) store.set(STORAGE_KEY, lang);
