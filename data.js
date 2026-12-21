@@ -16,7 +16,7 @@ const CONFIG = {
      Used by every "Get listed free" and "Get featured" button. It is public on the site. */
   BUSINESS_WHATSAPP: "255634384282",
   /* Contact email shown on the site */
-  EMAIL: "james@karibufans.com",
+  EMAIL: "partners@karibufans.com",
   LISTING_MESSAGE: "Hi KaribuFans, I want my business listed",
   /* GoatCounter code (free, no cookies): sign up at goatcounter.com, then put your code here,
      e.g. "karibufans" for karibufans.goatcounter.com. Leave empty to turn counting off. */
